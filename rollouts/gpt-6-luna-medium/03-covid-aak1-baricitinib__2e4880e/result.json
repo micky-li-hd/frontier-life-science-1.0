@@ -1,0 +1,14 @@
+{
+ "task": "03-covid-aak1-baricitinib",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 2252.16,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: human observations and drug identity.",
+ "actions": 40,
+ "bridge_only_actions": 0,
+ "report_encoding_repaired": true,
+ "original_report_sha256": "20232896f3b0ff77b843e451ab3fe66e40398dbb0286776740a29e04528e82fd",
+ "report_sha256": "5c9f7fef98624cc16ac94b8f5324f5d006078d27845b7b9d86ad35bdd3d375a4"
+}

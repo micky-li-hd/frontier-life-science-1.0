@@ -1,0 +1,14 @@
+{
+ "task": "31-hcm-myh7-mavacamten",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 478.32,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: standard.",
+ "actions": 11,
+ "bridge_only_actions": 0,
+ "report_encoding_repaired": true,
+ "original_report_sha256": "0d698f2166747bd5a2e83171c4b42665cfdb3bd2105382a530ebc7bac723c1ff",
+ "report_sha256": "4fdd2e9490de6f2fae1dfc50b34da6170594c4135c37514e377cda7c993444ed"
+}

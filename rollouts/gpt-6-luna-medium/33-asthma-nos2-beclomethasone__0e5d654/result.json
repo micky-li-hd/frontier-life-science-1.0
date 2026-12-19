@@ -1,0 +1,14 @@
+{
+ "task": "33-asthma-nos2-beclomethasone",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 1135.12,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: standard.",
+ "actions": 40,
+ "bridge_only_actions": 0,
+ "report_encoding_repaired": true,
+ "original_report_sha256": "0c35d79a21705ddd43e9ef37a7a2731e3cd2333aa7cf6933b27683f3635c677e",
+ "report_sha256": "1bc113364f06d5c38143d1e4c10664b422ffa16cdbf0c2d64a111a066f3eafa5"
+}

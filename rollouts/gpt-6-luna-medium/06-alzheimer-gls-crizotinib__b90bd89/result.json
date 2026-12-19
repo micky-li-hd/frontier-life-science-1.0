@@ -1,0 +1,14 @@
+{
+ "task": "06-alzheimer-gls-crizotinib",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 2019.93,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: standard.",
+ "actions": 50,
+ "bridge_only_actions": 0,
+ "report_encoding_repaired": true,
+ "original_report_sha256": "ea0c9635c9dcabf0c7dc099bd5d48498ceb62f88031c6efbaa9ce86b2f8e3ca9",
+ "report_sha256": "4101a6525404e0c75265eae8cb732395fa94b5d79356af2306e8c60b93edb782"
+}

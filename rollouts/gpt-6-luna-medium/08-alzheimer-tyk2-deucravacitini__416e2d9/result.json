@@ -1,0 +1,14 @@
+{
+ "task": "08-alzheimer-tyk2-deucravacitinib",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 3176.02,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: standard.",
+ "actions": 82,
+ "bridge_only_actions": 0,
+ "report_encoding_repaired": true,
+ "original_report_sha256": "74153743d69452517c2a8dd4f95a1769d0ebb0fc4d7eebf1e888cc67c6490bdd",
+ "report_sha256": "11b429bb06fec4d9c3ba1f29f7bc93e57f933006ee69692e5f3eb17b89c836db"
+}

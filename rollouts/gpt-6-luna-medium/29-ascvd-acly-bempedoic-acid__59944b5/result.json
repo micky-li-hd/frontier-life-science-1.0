@@ -1,0 +1,14 @@
+{
+ "task": "29-ascvd-acly-bempedoic-acid",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 1765.9,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: standard.",
+ "actions": 46,
+ "bridge_only_actions": 0,
+ "report_encoding_repaired": true,
+ "original_report_sha256": "6468d32a5cbc60bfe35915fc1c8c4208b4b6543cb27d58cc5d013f267ad7e069",
+ "report_sha256": "beff76a02876e1814744cf8f4992f9b7a6f98fda54bec5e92fdbe23832158e92"
+}

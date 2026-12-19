@@ -1,0 +1,14 @@
+{
+ "task": "26-hfref-sglt2-dapagliflozin",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 4765.57,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: standard.",
+ "actions": 83,
+ "bridge_only_actions": 2,
+ "report_encoding_repaired": true,
+ "original_report_sha256": "85dee4238dd8d6afc29319177389ce625a006d19554b586c7b9c4a12f8b0f630",
+ "report_sha256": "0dbf7c9a9b80634f9bc51cb7748ed995aa351a68be81f52ad142f7a38a94f790"
+}

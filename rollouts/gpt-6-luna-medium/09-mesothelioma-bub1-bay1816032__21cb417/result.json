@@ -1,0 +1,14 @@
+{
+ "task": "09-mesothelioma-bub1-bay1816032",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 2768.94,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: standard.",
+ "actions": 93,
+ "bridge_only_actions": 2,
+ "report_encoding_repaired": true,
+ "original_report_sha256": "3805662d59abc8390d07921c69a43d715ccb177b9a212f671a0a1b54d60fd81a",
+ "report_sha256": "13f3b6485844441129d20e13e42f8ca73e2a15c3626de201ad0045b462e05cf6"
+}

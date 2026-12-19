@@ -1,0 +1,14 @@
+{
+ "task": "01-ipf-tnik-rentosertib",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 3297.21,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: standard.",
+ "actions": 61,
+ "bridge_only_actions": 0,
+ "report_encoding_repaired": true,
+ "original_report_sha256": "fd4e6b3f0e8aef01b2db5d944ea9014feef95852d2e9e2f7f8309d5072d38ea4",
+ "report_sha256": "35cf71197d4e196a2f526429b3fbfc1aa47a772e2ce0e661f8aea34e2cc7742a"
+}

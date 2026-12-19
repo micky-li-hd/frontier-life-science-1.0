@@ -1,0 +1,14 @@
+{
+ "task": "02-psoriasis-tyk2-deucravacitinib",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 1599.3,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: standard.",
+ "actions": 38,
+ "bridge_only_actions": 0,
+ "report_encoding_repaired": true,
+ "original_report_sha256": "c17727ba390bdf3fb0ffac5ec9ce527cf96abe65716d5ee6f070786a75039224",
+ "report_sha256": "058196c2a89a4711ddf39f953a088737da30efa117e9a9277b51ed4e080210a1"
+}

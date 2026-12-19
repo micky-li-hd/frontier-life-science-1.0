@@ -1,0 +1,14 @@
+{
+ "task": "30-pkd-pklr-mitapivat",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 452.56,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: standard.",
+ "actions": 19,
+ "bridge_only_actions": 0,
+ "report_encoding_repaired": true,
+ "original_report_sha256": "dff4ccaf5cce710c68fe49ab191863072b7d97caa302231c566fab43d2a1898c",
+ "report_sha256": "897470a7af2bd24b8cd19ce3bf7eea9c4bdca6031a5cc23004d7476bf0d0b810"
+}

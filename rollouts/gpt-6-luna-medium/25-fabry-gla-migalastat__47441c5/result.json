@@ -1,0 +1,14 @@
+{
+ "task": "25-fabry-gla-migalastat",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 411.65,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: standard.",
+ "actions": 19,
+ "bridge_only_actions": 0,
+ "report_encoding_repaired": true,
+ "original_report_sha256": "1e87eb79f5de96bbf3b2ebbe01fce44ce618f3d9deaf25164f3ff71046c8e8b0",
+ "report_sha256": "990a11ab405221fac01e564d675d6ef545e9da674fb243ff41bba3b5a570ae69"
+}

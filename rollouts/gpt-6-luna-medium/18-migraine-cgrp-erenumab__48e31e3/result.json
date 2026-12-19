@@ -1,0 +1,14 @@
+{
+ "task": "18-migraine-cgrp-erenumab",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 1937.76,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: standard.",
+ "actions": 58,
+ "bridge_only_actions": 0,
+ "report_encoding_repaired": true,
+ "original_report_sha256": "2ab9c5fe99534dd50746ee8c1b3803e08cfafe85730e564b4f284985d4f01bdb",
+ "report_sha256": "76137e5df22e4376c1add9952dcc1f1de47a5d72fbbe587cebd0483c5060e0e4"
+}

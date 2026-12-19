@@ -1,0 +1,14 @@
+{
+ "task": "07-osteoarthritis-ctss-riluzole",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 5397.98,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: standard.",
+ "actions": 107,
+ "bridge_only_actions": 0,
+ "report_encoding_repaired": false,
+ "original_report_sha256": "4a774a6d52f3be7518976c3ca1e7b49445233b04b67a4a2efeb2d7a0696843da",
+ "report_sha256": "4a774a6d52f3be7518976c3ca1e7b49445233b04b67a4a2efeb2d7a0696843da"
+}

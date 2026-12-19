@@ -1,0 +1,14 @@
+{
+ "task": "13-cml-bcr-abl1-imatinib",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 2268.77,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: standard.",
+ "actions": 102,
+ "bridge_only_actions": 0,
+ "report_encoding_repaired": false,
+ "original_report_sha256": "f74ced116ff87df2f31b9a35d65c834ef65acd806f76ee15ad330c1e25aa0ca6",
+ "report_sha256": "f74ced116ff87df2f31b9a35d65c834ef65acd806f76ee15ad330c1e25aa0ca6"
+}

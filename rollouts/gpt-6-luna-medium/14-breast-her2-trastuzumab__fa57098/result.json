@@ -1,0 +1,14 @@
+{
+ "task": "14-breast-her2-trastuzumab",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 2579.95,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: standard.",
+ "actions": 67,
+ "bridge_only_actions": 0,
+ "report_encoding_repaired": true,
+ "original_report_sha256": "3b323f18689eac2e530ed1e1c03223853bab3a59dd874e6ce5b984c16e97beca",
+ "report_sha256": "98241d5f9c75f5c7aef27c1f72d28a09023bd7ec1f60382af3d7fc3f8a174bf1"
+}

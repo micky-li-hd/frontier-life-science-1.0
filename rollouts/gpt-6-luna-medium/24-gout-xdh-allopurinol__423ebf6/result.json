@@ -1,0 +1,14 @@
+{
+ "task": "24-gout-xdh-allopurinol",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 461.74,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: standard.",
+ "actions": 28,
+ "bridge_only_actions": 0,
+ "report_encoding_repaired": true,
+ "original_report_sha256": "913b9507691ada4b7933f147616f6d2b222be5bccc3f405cf7f6111f56f49eeb",
+ "report_sha256": "b47fb9ff53210519195cffb77c8bd1ccb3cace07eda81b3cbed110c3992517c6"
+}

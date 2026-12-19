@@ -1,0 +1,14 @@
+{
+ "task": "16-melanoma-braf-vemurafenib",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 2128.82,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: standard.",
+ "actions": 72,
+ "bridge_only_actions": 0,
+ "report_encoding_repaired": true,
+ "original_report_sha256": "0105b21a19aef8ededc443d55614e2f82728230bbd1098e01c707121f8c2f0c9",
+ "report_sha256": "4f2fb0f7a19366e3087d77127acc067887e8af0250be3522d22852e7178ea819"
+}

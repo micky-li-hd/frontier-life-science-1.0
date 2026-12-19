@@ -1,0 +1,14 @@
+{
+ "task": "23-hypertension-cacna1c-nifedipine",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 1236.19,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: standard.",
+ "actions": 39,
+ "bridge_only_actions": 0,
+ "report_encoding_repaired": true,
+ "original_report_sha256": "83b0a1c6cc83d843413dad5432b8e20014d51a09c1376452f2a38fed532bcbd3",
+ "report_sha256": "9f87d0317ca1dd67e10b3285af37f5b8dd0fc2165fc3fdfc8facd83d224ff884"
+}

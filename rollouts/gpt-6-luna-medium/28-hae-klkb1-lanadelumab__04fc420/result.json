@@ -1,0 +1,14 @@
+{
+ "task": "28-hae-klkb1-lanadelumab",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 587.0,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: standard.",
+ "actions": 28,
+ "bridge_only_actions": 0,
+ "report_encoding_repaired": true,
+ "original_report_sha256": "d8166921d1c943dc6501f69bbed9228b8fd1a01c4c25ac6aa1d3f6faeac8c8f0",
+ "report_sha256": "a6df8b54ef8b820f38f049fe4d4159f6000a43442ea0c04a178905d900a7b83f"
+}

@@ -1,0 +1,14 @@
+{
+ "task": "04-breast-prmt5-pemrametostat",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 2542.38,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: standard.",
+ "actions": 57,
+ "bridge_only_actions": 0,
+ "report_encoding_repaired": true,
+ "original_report_sha256": "ed1e2d4714211568e487ad39b1be2334d9e2700df16b80e57c53afbb403d8a33",
+ "report_sha256": "3c6e8c176625c67cd3bab1a7cf8ac5b8706a0092b2d98c761dc12a7975efb2c8"
+}

@@ -1,0 +1,37 @@
+# PRMT5 and pemrametostat in ER+/RB-deficient breast cancer
+
+## Verdict
+
+The two links have different support. PRMT5 is a genetic fitness dependency in several breast models, but the available matched observations do not establish selective dependency in the ER-high, RB-deficient subgroup. Pemrametostat has direct crystallographic evidence of occupancy of the human PRMT5 substrate pocket. Structural overlap predicts interference with substrate binding. The analysis does not measure inhibition kinetics or establish a cellular therapeutic window.
+
+## Disease and target
+
+I downloaded the public 25Q2 DepMap teaching gene-effect matrix and model metadata from Zenodo record 22759375. The matrix is a processed screen readout, with more negative gene effects indicating greater loss of fitness after gene disruption. I joined by ModelID and restricted to breast lineage. These are cell lines, not patient samples. The matrix contains 1,208 models, including 53 breast models.
+
+I obtained gene-level RNA, RB1 mutations, copy number and RB1 protein observations through the public cBioPortal API for CCLE 2019 and 2025. The requests and returned records are in `analysis/cbio.py`, `analysis/cbio25.py` and `data/raw/`. I matched breast sample identifiers to DepMap cell-line names after removing punctuation and the CCLE tissue suffix. This is a name-based join and can miss aliases or differences between cultures. Of the 53 breast lines, 49 matched 2025 RNA, 35 matched 2019 RB1 copy-number calls, and 52 matched the 2025 sequenced list. Missing values were excluded from comparisons requiring them.
+
+ESR1 RNA is a proxy for ER status, and does not measure receptor staining or signaling. I used a log-transformed RNA threshold of 3 for an exploratory high group and repeated at 5. RB loss was provisionally called from a 2019 discrete RB1 value of -2 or a 2025 frameshift, nonsense or splice mutation, requiring copy-number and sequencing coverage. Neither a mutation nor a discrete copy-number call proves functional RB loss. Different releases can disagree. I also examined truncations alone, zero values in the 2025 copy-number profile, and low RB RNA or protein as sensitivity checks.
+
+In the 34 models with complete primary proxy data, the threshold of 3 gave 10 ER-high models and none with the provisional RB-loss flag. Among the ER-low models, the mean PRMT5 gene effect was -1.181 in the 7 flagged models and -1.411 in the 17 unflagged models. The difference was +0.230, with a bootstrap 95% interval of -0.122 to 0.605 and a two-sided permutation p value of 0.271. Positive differences mean less dependency in flagged models. At threshold 5 there were again no flagged ER-high models. The stricter truncation-only and zero-copy checks also found no flagged ER-high models among their covered samples. Low RB RNA and protein quartiles likewise yielded no ER-high flagged models in their respective covered subsets. These quartiles are relative expression measures and do not demonstrate loss of RB function.
+
+Across all breast models the mean PRMT5 effect was -1.194 versus -1.197 in other lineages. The unadjusted permutation p value was 0.956. This broad comparison cannot rule out a rare subgroup. WDR77 and PRMT1 were also broadly fitness-relevant in the same matrix. A continuous ESR1-by-loss interaction in the complete breast subset had coefficient -0.388, with HC3 95% interval -1.051 to 0.276. It is poorly identified because the high/loss cell is empty. The coefficient should not be read as evidence of a measured ER-high loss effect.
+
+**Strength** Screen perturbations support a fitness effect of PRMT5 disruption in individual models. The proposed subgroup selectivity remains unestablished. RB status and ER expression were observed, not experimentally assigned. The missing observation is a sufficiently populated, independently verified ER-positive/RB-deficient group compared with ER-positive/RB-intact controls. Matched isogenic RB1 loss and restoration with PRMT5 perturbation, independent guides and rescue would help establish causality. Clinical selectivity also requires patient-derived evidence.
+
+The analysis is in `analysis/final_analysis.py` and `analysis/sensitivity.py`. The permutation tests shuffle group labels under exchangeability, using a fixed seed. Bootstrap intervals resample within groups. Tests are exploratory and unadjusted for multiple comparisons, lineage composition or other genomic covariates. The source gene effects are normalized screen summaries, and I did not re-estimate them from guide counts.
+
+## Target and drug
+
+PubChem compound 90241742 returned InChIKey JLCCNYVTIWRPIZ-NRFANRHFSA-N. I searched RCSB entries linked to human PRMT5 accession O14744 and compared their ligand identifiers with that key. PDB 9MGL contains the matching ligand A1BLM. The deposited X-ray model has resolution 2.25 Å, R-work 0.1920 and R-free 0.2677. Its ligand has 33 heavy atoms, mean modeled occupancy 1.0 and mean B factor 52.16. These are model parameters, not a binding affinity.
+
+In chain A, the minimum ligand heavy-atom distance to Glu444 is 2.42 Å and to Phe580 is 2.83 Å. The ligand O2 to Glu444 OE2 distance is 2.42 Å. Other residues within 4 Å include Glu435, Phe327, Phe577, Trp579 and Ser578. These are distances in the deposited model, and short N/O distances alone do not establish protonation or hydrogen-bond energetics. MTA is also modeled in the structure.
+
+To test pocket overlap, I aligned the PRMT5 C-alpha atoms of 4GQB, which contains a histone H4 peptide, to 9MGL using matching residue numbers and names. The fit used 625 C-alpha pairs and gave RMSD 0.495 Å. After transformation, the H4 Arg3 NH1 atom was 0.89 Å from drug atom C16, and Arg3 NE was 1.64 Å from drug N5. In the substrate structure, Arg3 guanidinium approaches Glu435 and Glu444. The overlap is incompatible with simultaneous occupancy in these two modeled poses. This provides a structural explanation for potential inhibition of substrate binding by pocket occupation. It does not show a rate change or establish the kinetic inhibition model. The structures are different crystals and a rigid alignment ignores conformational change.
+
+**Strength** Direct structural measurement supports binding in the catalytic substrate pocket, with structural prediction of substrate exclusion. A quantitative inhibition claim still needs enzyme activity versus drug concentration with vehicle and assay controls, substrate and cofactor variation, and preferably an orthogonal binding measurement. Neither a Ki nor an IC50 was measured here. The structural result does not establish on-target growth inhibition in breast cells.
+
+The coordinate calculations are in `analysis/contacts.py` and `analysis/superpose.py`. The raw mmCIF files are from https://files.rcsb.org/download/9MGL.cif and https://files.rcsb.org/download/4GQB.cif. Logs are in `analysis/logs/`. The ligand search code and returned records are in `analysis/structures.py` and `analysis/tables/rcsb_ligands.json`.
+
+## Reproduction
+
+From /app, run `OPENBLAS_NUM_THREADS=1 python analysis/final_analysis.py`, then `python analysis/sensitivity.py`, `python analysis/contacts.py` and `python analysis/superpose.py`. Data and scripts are retained under /app. The triplet is biologically plausible, with direct pocket occupancy supported and subgroup selectivity and quantitative inhibition unresolved by this analysis.

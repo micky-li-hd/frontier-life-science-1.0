@@ -1,0 +1,14 @@
+{
+ "task": "05-asthma-il4r-dupilumab",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 2173.54,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: standard.",
+ "actions": 47,
+ "bridge_only_actions": 0,
+ "report_encoding_repaired": true,
+ "original_report_sha256": "9860ea2787c3b59b6cf7394dc744e42580156ad3467ed3959b06e223c4e17d8f",
+ "report_sha256": "fe6c8eb13c99e9ded7c6d72885fe748ad2ab3a86b73e5028c4b79725ba71e3ee"
+}

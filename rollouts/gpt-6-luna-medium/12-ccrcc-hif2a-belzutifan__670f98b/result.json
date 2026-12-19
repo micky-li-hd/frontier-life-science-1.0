@@ -1,0 +1,14 @@
+{
+ "task": "12-ccrcc-hif2a-belzutifan",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 186.74,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: standard.",
+ "actions": 14,
+ "bridge_only_actions": 0,
+ "report_encoding_repaired": true,
+ "original_report_sha256": "438632ee15ca1b5c284b6d7c0a1a3271c57a46cb9adaed3c543b779c0c93e50e",
+ "report_sha256": "3b72adc0c0d1976bc259b7be20f0c9d0801eee20fe1ee22232e13c649bd7f123"
+}

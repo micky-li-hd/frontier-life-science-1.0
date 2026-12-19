@@ -1,0 +1,14 @@
+{
+ "task": "10-covid-parp1-cvl218",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 601.14,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: human observations and drug identity.",
+ "actions": 15,
+ "bridge_only_actions": 0,
+ "report_encoding_repaired": true,
+ "original_report_sha256": "764f67fdd52f11b71f5b0b07fdb722cb1e1181b64ee3304a279ada2e88acfa3a",
+ "report_sha256": "6f1624c4c5eea4938d2952b7aea6b9de2ba18e6a2c158cdcd8d1bfd1e2434f13"
+}

@@ -1,0 +1,14 @@
+{
+ "task": "19-allergic-rhinitis-hrh1-chlorphenamine",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 2695.65,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: standard.",
+ "actions": 62,
+ "bridge_only_actions": 0,
+ "report_encoding_repaired": true,
+ "original_report_sha256": "da029bfe9881b936a88998995a0f2e7c7d110c763bbee2db725a209f2e7b8a7e",
+ "report_sha256": "31e0fb45da56b5c20b4ff22a30f0d51aecdf016b0a8a14fc7b1917789242fc5c"
+}

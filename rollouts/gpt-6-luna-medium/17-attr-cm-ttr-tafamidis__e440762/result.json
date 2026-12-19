@@ -1,0 +1,14 @@
+{
+ "task": "17-attr-cm-ttr-tafamidis",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 881.39,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: standard.",
+ "actions": 33,
+ "bridge_only_actions": 1,
+ "report_encoding_repaired": true,
+ "original_report_sha256": "12c5cea9e800e5fb6f1af72eade585c1b591c3da945ab890c1e87e7edb8aecaf",
+ "report_sha256": "b689da198e84ec979d8fd635630f1dea5551418a09529200d8080297b7df9d89"
+}

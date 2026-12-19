@@ -1,0 +1,14 @@
+{
+ "task": "22-asthma-adrb2-salbutamol",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 1311.69,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: standard.",
+ "actions": 42,
+ "bridge_only_actions": 2,
+ "report_encoding_repaired": true,
+ "original_report_sha256": "3b0d9a61d99282dec47baafe1132a8d792195288b9404c6ce6c346a42be22616",
+ "report_sha256": "d271e831bfc846b8ee3aa8719c00a62437dd231a4faf50a92a28183754f10b14"
+}

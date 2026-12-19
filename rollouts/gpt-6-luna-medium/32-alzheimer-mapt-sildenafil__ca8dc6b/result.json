@@ -1,0 +1,14 @@
+{
+ "task": "32-alzheimer-mapt-sildenafil",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 1740.53,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: standard.",
+ "actions": 43,
+ "bridge_only_actions": 0,
+ "report_encoding_repaired": true,
+ "original_report_sha256": "8743d0a782d507c48e903878a87d528380b017b7d8f2bd4c295f4f4f58603c73",
+ "report_sha256": "c7aa5f2d987196d9032f834486499ad62c7d751937cb8c0cb95f78e51f3ebd9b"
+}

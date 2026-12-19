@@ -1,0 +1,14 @@
+{
+ "task": "11-cf-cftr-f312del-ivacaftor",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 199.29,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: standard.",
+ "actions": 11,
+ "bridge_only_actions": 0,
+ "report_encoding_repaired": true,
+ "original_report_sha256": "f8e652ef100181974732ef17ca2bdf5d0972cc4b775f012d8e3f5b7422ccbe1e",
+ "report_sha256": "583b6bc9d473645e0c1771aef91b5e1082ce4d5c368d5631fbd67db9d09e7020"
+}

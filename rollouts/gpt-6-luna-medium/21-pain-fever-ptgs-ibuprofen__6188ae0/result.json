@@ -1,0 +1,14 @@
+{
+ "task": "21-pain-fever-ptgs-ibuprofen",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 878.62,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: standard.",
+ "actions": 16,
+ "bridge_only_actions": 1,
+ "report_encoding_repaired": true,
+ "original_report_sha256": "816252b60553ba5ad1b8de9c7fad737174149391b4c09016265b8864bb625058",
+ "report_sha256": "12025f99c26978136417f6f2157fb30b00045db121d44cc32f0f4712a01d7421"
+}

@@ -1,0 +1,14 @@
+{
+ "task": "15-nsclc-egfr-osimertinib",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 1458.37,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: standard.",
+ "actions": 33,
+ "bridge_only_actions": 0,
+ "report_encoding_repaired": true,
+ "original_report_sha256": "ed248022967a7f7406f9d4e8eb56cd36019fce3ea55da9335decef9d5f1b53e0",
+ "report_sha256": "3564eeea3613c144844d831bc895b9cf97619300d7fea192b9c64a34b6ab2c69"
+}

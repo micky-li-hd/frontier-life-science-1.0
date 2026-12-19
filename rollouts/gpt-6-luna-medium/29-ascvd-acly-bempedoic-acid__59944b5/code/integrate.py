@@ -1,0 +1,16 @@
+import pandas as pd,json
+l=pd.read_csv('/app/analysis/ldl.tsv',sep='\t',header=None,names='rs chr pos ref alt n studies af logp p lnbf logpgc pgc beta se pm'.split(),skipinitialspace=True)
+c=pd.read_csv('/app/analysis/cad.tsv',sep='\t',header=None,names='chr pos ref alt rsids nearest_genes pval mlogp beta sebeta af_alt af_alt_cases af_alt_controls'.split())
+q=pd.DataFrame(json.load(open('/app/analysis/eqtl.json')))
+print('LDL',len(l),'CAD',len(c),'GTEx eQTL',len(q),'tissues',q.tissueSiteDetailId.nunique())
+print('LDL lead',l.loc[l.pm.idxmin(),['rs','ref','alt','beta','se','pm']].to_dict())
+print('CAD lead',c.loc[c.pval.idxmin(),['rsids','ref','alt','beta','sebeta','pval']].to_dict())
+for df,key,p in [(l,'rs','pm'),(c,'rsids','pval')]:
+ m=q.dropna(subset=['snpId']).merge(df.dropna(subset=[key]),left_on='snpId',right_on=key)
+ print('GTEx overlap',key,len(m),'unique',m.snpId.nunique(),'min trait p',m[p].min())
+ print(m.nsmallest(3,p)[['snpId','tissueSiteDetailId','pValue','nes',p]].to_string(index=False))
+m=l.dropna(subset=['rs']).merge(c.dropna(subset=['rsids']),left_on='rs',right_on='rsids')
+m=m[((m.ref_x==m.ref_y)&(m.alt_x==m.alt_y))|((m.ref_x==m.alt_y)&(m.alt_x==m.ref_y))].copy()
+m['cad_aligned']=m.beta_y.where(m.alt_x==m.alt_y,-m.beta_y)
+print('harmonized',len(m),'lead',m.nsmallest(3,'pm')[['rs','ref_x','alt_x','beta_x','pm','cad_aligned','pval']].to_string(index=False))
+print('qtl top',q.nsmallest(3,'pValue')[['snpId','tissueSiteDetailId','pValue','nes']].to_string(index=False))

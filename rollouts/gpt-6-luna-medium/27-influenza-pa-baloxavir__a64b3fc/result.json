@@ -1,0 +1,14 @@
+{
+ "task": "27-influenza-pa-baloxavir",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "task_commit": "44e61462ac443c8a4e5e26ed1fad806105703b86",
+ "duration_sec": 76.82,
+ "reward": null,
+ "note": "Unjudged; Codex CLI with Docker bash bridge. Prompt scope: compound identity audit only.",
+ "actions": 5,
+ "bridge_only_actions": 0,
+ "report_encoding_repaired": true,
+ "original_report_sha256": "4244bf5aa04717aa7052794521d9b5194a5905f7c425d456286b09e1a3e90992",
+ "report_sha256": "50014c9cd1a6785812cb48d7f8b8f69dd90ebb41bc62f60eec5af13a3f0c542b"
+}
