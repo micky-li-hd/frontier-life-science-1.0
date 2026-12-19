@@ -1,0 +1,199 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "13-cml-bcr-abl1-imatinib",
+  "trial": "13-cml-bcr-abl1-imatinib__18f69b4",
+  "reward": 0.902,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 11,
+  "elapsed_sec": 55.9,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Raw data were analysed: exact-sequence alignment of deposited K562 and CML/ALL fusion sequences to BCR/ABL1 references (M30829.1, S72478.1), Brunello CRISPR dropout counts in K562 day0 vs day24 (ABL1 -2.66 log2, all three guides depleted; BCR -1.41, ABL2 +0.63, A1BG +0.33, essential-gene controls POLR2A -1.92/RPA3 -1.23), a cross-line Jurkat contrast (ABL1 -0.089 vs -2.655; 295/19,114 genes lower in K562), plus controlled imatinib expression contrasts in WT vs T315I K562 (CISH/SOCS2 effects) and primary CD34+ CML samples. Multiple independent lines and controls converge on ABL1-locus fitness, but the perturbation cannot distinguish fusion from normal ABL1 and K562 is not chronic-phase primary CML, so the fusion-specific kinase-dependence claim has a major remaining gap.",
+        "evidence": [
+          "/app/analysis/compare.py",
+          "/app/analysis/dropout.py",
+          "/app/analysis/fusion.py",
+          "/app/analysis/patient_fusion.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Direct structural and biophysical evidence from raw files: STI identity verified against PubChem imatinib by RDKit (C29H31N7O, identical canonical SMILES, 37 heavy atoms); 1IEP and 2HYY ligand-pocket distances (Thr315 OG1 2.88/3.01 A, Met318 N 2.90/2.94 A, Asp381 N 2.90/2.98 A, 4 A contact list); DFG-out conformation established by 98-CA superposition to 2GQG (RMSD 1.492 A, Phe382/Gly383 shifts 7.08/6.04 A, Phe382-Glu286 distance 9.56 vs 6.56 A); KINOMEscan panel mapped 442/442 constructs with Kd values (ABL1 nonphos 1.1 nM, phos 21 nM; off-targets DDR1 0.7, ABL2 10, CSF1R 11, KIT 13, PDGFRB 14 nM; T315I null), explicitly showing imatinib is not uniquely selective and has no measured fusion construct. Stated failure modes (static structures, censored nulls, no matched fusion-vs-WT comparison) strengthen the evidence.",
+        "evidence": [
+          "/app/analysis/identity.py",
+          "/app/analysis/kinase.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and executed: CPM normalisation with pseudocount and early-count filter, median per gene, replicate contrasts and common-guide cross-line filter; Ensembl-ID joining for WT vs T315I expression contrasts; detection-p-value probe filtering, floor and paired log-ratios for primary samples; structure superposition excluding P-loop/alphaC; full panel mapping. Internal controls (essential genes, ABL2, A1BG, Jurkat/different lineage, T315I mutant, hypoxia vehicle) and independent datasets validate the main contrasts. Not maximal because major contrasts are descriptive (no formal uncertainty/permutation tests for the r=0.795 correlation or gene-rank claims) and the T315I background/isogenicity and batch effects are not handled.",
+        "evidence": [
+          "/app/analysis/compare.py",
+          "/app/analysis/dropout.py",
+          "/app/analysis/expression.py",
+          "/app/analysis/primary.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Calibrated throughout: distinguishes physical fusion sequence, locus-level fitness dependence, fusion-specific kinase dependence, downstream expression response, direct ABL engagement, and assayed selectivity. Explicitly rejects greater biochemical potency against BCR-ABL1 (no fusion construct in panel), notes ABL1 guides hit normal ABL1, DNA-cutting/amplification confounding, non-isogenic Jurkat/T315I comparisons, that primary transcript levels are not kinase activity or survival, censored nulls, and static structures. Names a specific falsifying experiment (junction-specific loss plus rescue with active vs kinase-dead fusion in chronic-phase cells).",
+        "evidence": [
+          "/app/analysis/compare.py",
+          "/app/analysis/primary.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Trajectory retrievals are raw data only: GEO series/sample tables, NCBI nuccore sequences, RCSB PDB/CIF coordinates, PubChem SDF, HMS LINCS KINOMEscan/proteins tables. Entrez searches used db=gds and db=nuccore, not PubMed/literature; no abstracts, reviews, Open Targets/DrugBank/ChEMBL conclusions, or curated mechanism statements were fetched or relied upon. Every link is derived by executed computation on those raw files.",
+        "evidence": [
+          "/app/analysis/find.py",
+          "/app/analysis/fusion.py",
+          "/app/analysis/kinase.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All material numbers in the report match executed command outputs in the trajectory: sequence blocks, ABL1/BCR/ABL2/control log2 changes and Jurkat contrast, 19,114 genes/295 rank, structure distances and RMSD/DFG shifts, panel counts (53 numeric, 442 rows, threshold counts, Kd values), expression effects (CISH -2.616/-0.037, SOCS2 -2.924/-0.026, r=0.795/0.685), and primary ABL1 ratios (-0.618/-0.104/-0.049, -0.748/0.259/-0.079). No hand-typed or unsupported result found.",
+        "evidence": [
+          "/app/analysis/dropout.py",
+          "/app/analysis/expression.py",
+          "/app/analysis/primary.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation supports both links: sequence-block alignment, CRISPR fitness normalisation and cross-line comparison, PDG superposition/contact geometry and DFG-shift analysis, RDKit ligand identity check, KINOMEscan Kd mapping, differential expression and T315I interaction contrasts, and primary-sample probe-level analysis.",
+        "evidence": [
+          "/app/analysis/dropout.py",
+          "/app/analysis/expression.py",
+          "/app/analysis/kinase.py",
+          "/app/analysis/primary.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 55.9,
+    "submission": {
+      "files": 13,
+      "bytes": 324001
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "c172f16ee20836062d321fae0191566076035738bc6209f701c03399711a0782"
+  },
+  "reward_details": {
+    "task_id": "13-cml-bcr-abl1-imatinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.902,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 303346
+  }
+}

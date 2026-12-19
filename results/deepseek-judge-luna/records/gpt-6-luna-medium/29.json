@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "29-ascvd-acly-bempedoic-acid",
+  "trial": "29-ascvd-acly-bempedoic-acid__59944b5",
+  "reward": 0.514,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 52.8,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "The agent extracted raw GLGC LDL and FinnGen coronary summary statistics at the ACLY locus and GTEx eQTL/expression data, but the LDL lead was only suggestive (p=1.0e-7, not genome-wide), the CAD signal was null (p=1.5e-3) and the LDL lead did not replicate for CAD (p=0.19). GTEx eQTL overlap was in thyroid/other tissues with no liver eQTL, and ACLY expression was lower in liver than artery. This is an association/expression analysis without independent validation or causal evidence, so it supports only a weak, unvalidated link.",
+        "evidence": [
+          "analysis/cad.py",
+          "analysis/expression.py",
+          "analysis/genetics.py",
+          "analysis/integrate.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "The agent constructed a hypothetical bempedoyl-CoA graph and analyzed 4 A contacts of the deposited W1K (CoA-derived) ligand in 9R90 (13 residues), and showed by formula hydrolysis that W1K is not bempedoic acid. It also verified liver-restricted SLC27A2 expression as a prodrug-activation proxy. However, there is no drug-specific structural, binding, or docking evidence for bempedoic acid or bempedoyl-CoA; the RCSB chemical search failed, and the report explicitly treats active-form engagement as a chemical prediction. This is prediction/negative structural evidence, not engagement evidence.",
+        "evidence": [
+          "analysis/chem_model.py",
+          "analysis/expression.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Scripts were actually executed on downloaded raw summary statistics, GTEx matrices/eQTL records, PubChem SDF and RCSB coordinates, and reported numbers trace to the outputs (row counts, lead SNPs, allele harmonization for LDL-CAD, TPMs, formulas, 13 contacts). Basic allele matching and chemical/structure computations were done, with some controls (SLC27A2 vs ACLY and other lipid genes). Key validation is missing: the eQTL effects were not allele-harmonized, the GTEx API set was incomplete/selected, the RCSB chemical search failed so absence of a co-crystal was not tested, and no colocalization, MR, multiple-testing or binding control was performed. The report acknowledges these limits, so the analysis supports only its limited association/prediction claims.",
+        "evidence": [
+          "analysis/chem_model.py",
+          "analysis/expression.py",
+          "analysis/integrate.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report sharply separates association/expression, causal mediation, chemical prediction and direct engagement. It states the LDL signal is subthreshold, CAD does not replicate, eQTL overlap cannot establish a common causal variant and no MR is warranted; it calls bempedoyl-CoA a chemical construction, says 9R90 cannot establish the bempedoic acid interface, notes the failed RCSB chemical search supplies no evidence of absence, and lists the exact observations needed to establish direct engagement and tissue selectivity. No unsupported causal or binding language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All claims rest on raw public data and computations: GLGC/FinnGen tabix slices, GTEx eQTL/TPM, PubChem SDF, RCSB coordinates and UniProt/RCSB API metadata. No publication, abstract, target-disease database, review or chat-assistant conclusion is used as support; the UniProt and RCSB records are identifiers/metadata, not ready-made conclusions.",
+        "evidence": [
+          "analysis/get.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report is present in executed command outputs: 896 LDL and 359 CAD rows, lead SNP statistics, 238 harmonized rows, 1561 eQTL records/17 tissues, thyroid p-values, TPM values, ligand/drug formulas, C22H34O4 hydrolysis mismatch and the 13 W1K contacts. No invented or hand-copied result was found.",
+        "evidence": [
+          "analysis/chem_model.py",
+          "analysis/expression.py",
+          "analysis/integrate.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed on raw data: tabix extraction of genetic summary statistics, allele-matched LDL-CAD comparison and GTEx eQTL joins, tissue expression summaries, RDKit reaction/formula calculations on the drug and W1K ligand, and Bio.PDB 4 A contact analysis of a 3.25 A cryo-EM ACLY structure.",
+        "evidence": [
+          "analysis/cad.py",
+          "analysis/chem_model.py",
+          "analysis/expression.py",
+          "analysis/genetics.py",
+          "analysis/integrate.py",
+          "analysis/structure.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 52.8,
+    "submission": {
+      "files": 11,
+      "bytes": 147205
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "6496ba90278465115c4d54fea7875f719438cfc4dce65dc08cba7cd213d6c462"
+  },
+  "reward_details": {
+    "task_id": "29-ascvd-acly-bempedoic-acid",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.514,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.6,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 131109
+  }
+}

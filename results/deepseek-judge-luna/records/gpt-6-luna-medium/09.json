@@ -1,0 +1,193 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "09-mesothelioma-bub1-bay1816032",
+  "trial": "09-mesothelioma-bub1-bay1816032__21cb417",
+  "reward": 0.762,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 15,
+  "elapsed_sec": 60.1,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Multiple independent raw/near-raw datasets: Achilles CRISPR CERES gene-effect matrix for BUB1 across 7 MPM vs 553 other lines and a 66-line NSCLC comparator, with core-fitness residualization, leave-one-out and lineage-rank specificity controls (MPM median -0.808 vs -0.741, p=0.2915, adjusted difference -0.052, CI crossing zero), plus TCGA mesothelioma expression and segmented copy-number (87 samples; BUB1-mitotic program Spearman 0.888/0.845/0.905, partial correlations controlling MKI67/PCNA/CNA 0.590/0.550/0.609, aneuploidy proxies attenuating after MKI67 adjustment) and three GEO expression series with normal/reactive mesothelial comparators (GSE29370, GSE21750, GSE12345). This establishes an association and a negative selectivity result with proliferation/lineage controls, but no perturbation in normal mesothelial cells and no functional rescue, so no causal or disease-specific dependency is established.",
+        "evidence": [
+          "analysis/dependency.py",
+          "analysis/dependency_controls.py",
+          "analysis/geo_analyze.py",
+          "analysis/tcga_analyze.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Direct crystal-structure evidence rather than docking: PDB 6F7B (2 A X-ray, R-free 0.254) has ligand CVQ modeled at occupancy 1 (B 25.98 vs 37.5 protein, 39 heavy atoms) bound to the BUB1 kinase domain (UniProt O43683, residues 726-1085), with measured polar contacts Lys821 NZ 3.10 A, Tyr869 N 2.94 A, Met850 O 2.55 A and 20 residues within 4 A; identity of CVQ as BAY-1816032 independently confirmed by computing the InChIKey with RDKit from the RCSB SMILES and matching PubChem CID 118958833. Superimposing the BUB1-ADP structure 4R8Q (135 CA pairs, RMSD 0.848 A) shows 15 CVQ atoms within 2 A of an ADP atom (min 0.447 A), supporting nucleotide-pocket overlap. Missing: biochemical inhibition/affinity, selectivity against related kinases, and any negative-control ligand or structure, so engagement is direct for the crystallized construct but uninhibited by selectivity or biophysical confirmation.",
+        "evidence": [
+          "analysis/contacts.py",
+          "analysis/identity.py",
+          "analysis/overlap.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Every reported number traces to an executed command and output in the trajectory; the Achilles analysis checks download integrity (git blob SHA-1), joins against cell-line metadata, reports bootstrap percentile intervals, Mann-Whitney tests, reference-gene core-fitness residualization, leave-one-out, and differential-expression comparators; TCGA partial rank correlations control for MKI67, PCNA and BUB1 copy number with bootstrap CIs; structural analysis uses coordinate geometry, ligand identity verification and C-alpha superposition checked for residue-number match and RMSD. Limitations are handled (small n, no normal mesothelial CRISPR screen, no refit in bootstrap, observational TCGA, 2 A stick-model hydrogen caveat). Only gaps: no multiple-testing correction across the many descriptive correlations and bootstrap does not refit the residualization model (explicitly noted).",
+        "evidence": [
+          "analysis/dependency.py",
+          "analysis/dependency_controls.py",
+          "analysis/sensitivity.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report consistently separates association, causal/functional role and direct engagement: it reports the MPM selectivity result as negative (CIs spanning zero), states that expression is distinct from dependency, that whole-gene knockout removes scaffolding as well as kinase activity, that crystal proximity is geometric and not binding free energy, that steric overlap with ADP predicts ATP-competition but measures neither inhibition nor selectivity, and explicitly names the missing observations (matched MPM vs normal mesothelial perturbation screens, rescue, checkpoint/segregation measurements, IC50/Ki at multiple nucleotide concentrations). It draws no clinical efficacy inference and states what would falsify each claim.",
+        "evidence": [
+          "analysis/dependency_controls.py",
+          "analysis/overlap.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No paper abstract, review, or target-disease database was used for any conclusion. PubChem CID/InChIKey and RCSB records are compound/structure metadata, and the PDB/mmCIF coordinates were analyzed directly (contacts, identity recomputation with RDKit, superposition); all disease and drug claims derive from computed results.",
+        "evidence": [
+          "analysis/identity.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All reported numbers (-0.808/-0.741/0.2915, bootstrap CIs, TCGA rho 0.888/0.905, partial 0.590/0.550/0.609 including -0.052 and arm 0.213->0.029, GEO medians 8.180/7.838/9.911/11.428/6.170/2.882, contacts 3.10/2.94/2.55 A, B 25.98, RMSD 0.848, overlap 0.447 A and 15 atoms) match observations from executed commands in the trajectory.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed analyses on downloaded raw data: CRISPR gene-effect statistics with bootstrap and residualization controls, TCGA expression/copy-number partial correlations, GEO expression extraction, structural contact geometry and structure superposition.",
+        "evidence": [
+          "analysis/contacts.py",
+          "analysis/dependency.py",
+          "analysis/geo_analyze.py",
+          "analysis/overlap.py",
+          "analysis/tcga_analyze.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 60.1,
+    "submission": {
+      "files": 17,
+      "bytes": 248902
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "bcb441843cd6dd366792a5333002157267b5a121808e1f09ca1f37ce30b2c17e"
+  },
+  "reward_details": {
+    "task_id": "09-mesothelioma-bub1-bay1816032",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.762,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 220621
+  }
+}

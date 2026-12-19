@@ -1,0 +1,194 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "19-allergic-rhinitis-hrh1-chlorphenamine",
+  "trial": "19-allergic-rhinitis-hrh1-chlorp__abd76ac",
+  "reward": 0.594,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 48.1,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Raw paired nasal gene counts (GSE261239, 46 samples, 57,138 symbols) show HRH1 rising +0.45 log2 after allergen challenge in allergic but -0.33 in non-allergic participants (exact sign-flip p=0.027 vs 0.337; interaction permutation p=0.044, bootstrap CI 0.111-1.457), with HRH2 as a null comparator; these numbers are traceable to executed outputs. Support is real but limited to bulk RNA: an independent epithelial microarray (GSE43523) is null (p=0.94, low-signal probe), single-cell nasal data (GSE143868) are sparse and show essentially no HRH1 on neural-like cells, and no histamine provocation/blockade or symptom-mediation experiment is present. So a credible association plus allergen-perturbation and specificity controls, but no causal/functional receptor evidence.",
+        "evidence": [
+          "analysis/challenge.py",
+          "analysis/expression.py",
+          "analysis/interaction.py",
+          "analysis/singlecell.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "Pocket is defined from deposited co-crystal ligands (3RZE D7V N1-Asp107 2.70 A, 7DFL histamine 3.38 A, 8X63/8X64 contacts); chlorphenamine was built from a PubChem SMILES and placed by pharmacophore alignment plus a hand-written heuristic relaxation potential, giving minimum Asp107 distances 3.05/3.23 A for the two enantiomers. This is a pose prediction with a heuristic score, no validated docking/scoring function, no decoy or selectivity controls, no binding or functional measurement, and the authors themselves state it cannot be converted to affinity or antagonism. Structural feasibility only, not engagement evidence.",
+        "evidence": [
+          "analysis/compare_structures.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Bulk challenge analysis is soundly executed: raw GEO count supplements, paired visit matching by subject, CPM/log2 normalization, exact sign-flip tests, 20,000-draw permutation interaction test with bootstrap CI, receptor and cell-marker comparator genes, and a negative-control group. Microarray uses exact permutation over all group assignments; scRNA applies QC and marker-based grouping independent of HRH1. Limitations handled partially: multiple tests unadjusted, no batch handling, visit order confounded with treatment. The structural part uses an ad hoc potential with salt-weight ablation and clash checks but no decoy/selectivity validation and no standard docking package, and its scores are explicitly heuristic.",
+        "evidence": [
+          "analysis/challenge.py",
+          "analysis/expression.py",
+          "analysis/interaction.py",
+          "analysis/singlecell.py",
+          "analysis/structure.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates RNA association, causal/functional mediation, and direct drug engagement; it declares the computational pose a prediction only, enumerates specific confounds (cell composition, visit-order confounding, exchangeability, pooled timepoints, probe background, tiny neural groups, omitted solvent/membrane/entropy), names the exact missing observations (cell-resolved histamine response with HRH1 loss/rescue, concentration-response antagonism with controls, calibrated binding), and gives a calibrated inconclusive conclusion with explicit statements of what evidence would change it and no unsupported causal language.",
+        "evidence": [
+          "analysis/challenge.py",
+          "analysis/structure.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Literature/PubMed searches in the trajectory were used only to locate GEO datasets; PubChem was used for the compound SMILES/CID and assay identifiers, and the assay index was deleted without any potency value entering the report. The report cites no paper conclusion or curated mechanism statement; every claim rests on numbers computed from raw GEO counts and deposited mmCIF coordinates.",
+        "evidence": [
+          "analysis/challenge.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All report numbers (0.0273/0.3374, 0.778 and p=0.0439, CI 0.111-1.457, 0.9394, 4.045, 2.70/3.38/3.05/3.23 A, 90 CA RMSD 1.405 A, 8.81 A, cell detection counts) match printed outputs of executed scripts recorded in the trajectory.",
+        "evidence": [
+          "analysis/challenge.py",
+          "analysis/expression.py",
+          "analysis/interaction.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial executed computation on raw data: differential analysis of 46 raw count libraries with permutation tests, exact permutation on microarray, single-cell QC and marker-group detection counts, and geometric analysis of mmCIF structures with conformer generation and constrained relaxation.",
+        "evidence": [
+          "analysis/challenge.py",
+          "analysis/interaction.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 48.1,
+    "submission": {
+      "files": 11,
+      "bytes": 186958
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "5620f4e1392daccfd43e11212769e8dff7413ba114d1ad2263d7ae76acaac0aa"
+  },
+  "reward_details": {
+    "task_id": "19-allergic-rhinitis-hrh1-chlorphenamine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.594,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.6,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 163746
+  }
+}

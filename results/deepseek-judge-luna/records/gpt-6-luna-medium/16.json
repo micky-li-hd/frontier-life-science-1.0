@@ -1,0 +1,192 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "16-melanoma-braf-vemurafenib",
+  "trial": "16-melanoma-braf-vemurafenib__936716e",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 7,
+  "elapsed_sec": 63.8,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Raw TCGA mutation-expression association, V600E induction in primary melanocytes, BRAF-inhibitor perturbation in melanoma lines, and randomized trial response in V600E-selected patients converge on MAPK dependence. However, there is no direct genetic dependency or transformation assay, no matched WT-BRAF induction arm, and the ultraviolet-enrichment alternative for V600E prevalence is not addressed; the clinical result establishes benefit in a selected population rather than V600E causation of melanoma.",
+        "evidence": [
+          "analysis/adjusted.py",
+          "analysis/clinical.py",
+          "analysis/induction.py",
+          "analysis/tcga.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Crystal structures show vemurafenib (ligand 032) bound in the BRAF pocket with residue-level contacts in V600E and WT constructs, together with a cross-kinase ZAK complex and a WT/mutant structural superimposition. This establishes direct engagement but not preferential mutant affinity: the WT structure also binds the ligand, residue 600 is missing from the V600E model, and no matched binding-affinity or enzyme-selectivity measurement was made.",
+        "evidence": [
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Analyses are executed on raw or near-raw public data with appropriate controls: patient deduplication and sample-type adjustment with HC3 errors and BH correction, other-BRAF exclusion, negative/housekeeping markers, two independent induction series with scale checks, replicate experiment arms, exact permutation/Fisher tests, and structure-based contact and RMSD calculations. Residual gaps are acknowledged confounding (purity, co-mutations, UV) and the small sample designs, which limit causal and selectivity claims but do not invalidate the executed descriptive analyses.",
+        "evidence": [
+          "analysis/adjusted.py",
+          "analysis/clinical.py",
+          "analysis/geo.py",
+          "analysis/induction_rep.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report sharply separates bulk association, experimental perturbation, direct structural binding, binding selectivity, and clinical response. It states the missing observations (matched V600E/WT affinity, BRAF depletion/rescue, target-engagement mediation, genotype-stratified treatment interaction), discusses tumour composition, co-mutations, construct differences and small-sample limits, and avoids treating the pose or trial response as proof of selective affinity or mediation.",
+        "evidence": [
+          "analysis/clinical.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No publication or curated target-disease database statement supplies a conclusion. Trial response counts are raw posted aggregate outcomes from ClinicalTrials.gov, and the trajectory shows data/repository API retrieval rather than literature conclusions.",
+        "evidence": [
+          "analysis/clinical.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported counts, coefficients, q-values, expression deltas, contact counts, RMSDs and clinical statistics match executed outputs visible in the trajectory.",
+        "evidence": [
+          "analysis/adjusted.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical, transcriptomic and structural computations were executed on downloaded data for both links.",
+        "evidence": [
+          "analysis/adjusted.py",
+          "analysis/clinical.py",
+          "analysis/geo.py",
+          "analysis/induction.py",
+          "analysis/structure.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 63.8,
+    "submission": {
+      "files": 9,
+      "bytes": 256220
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "fd7002ea116f0400b87026161f2ecb9f2765e71a3445722c7f2a1fadedd138a7"
+  },
+  "reward_details": {
+    "task_id": "16-melanoma-braf-vemurafenib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 236757
+  }
+}

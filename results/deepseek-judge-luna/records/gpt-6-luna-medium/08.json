@@ -1,0 +1,192 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "08-alzheimer-tyk2-deucravacitinib",
+  "trial": "08-alzheimer-tyk2-deucravacitini__416e2d9",
+  "reward": 0.602,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 15,
+  "elapsed_sec": 34.2,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "Raw GSE352490 snRNA-seq was downloaded and pseudobulked per section/cell class with age/sex/block adjustment and within-block Freedman-Lane permutations, but the data are LATE-staged hippocampi with no AD annotation, the panel lacks TYK2 and most ISGs, no marker survives BH correction, and the microglial compartment is null. The mouse Tyk2-knockout airway/neutrophil perturbation gives a mixed, dose-dependent result outside the brain. Net: a single exploratory association without independent validation or AD/pathway specificity.",
+        "evidence": [
+          "analysis/brain.py",
+          "analysis/ko.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "A real cocrystal (6NZP, 2.35 A) was analysed directly: the ligand LB7 is identical in connectivity to deucravacitinib after isotope removal (three deuteriums missing), 19 chain-A pocket residues within 4 A were listed with specific H-bond distances (N2-Val690 N 2.93 A, O1-Lys642 NZ 2.88 A), pocket residues were aligned to JAK1/2/3 (11/10/9 of 19 identical) and rigid superpositions showed no ligand-protein clashes. This is direct structural evidence for an unlabeled isotopologue plus a sequence-based selectivity prediction; no affinity, no measurement on the exact deuterated drug, and no decoy/negative-control ligand binding test.",
+        "evidence": [
+          "analysis/compare.py",
+          "analysis/contact.py",
+          "analysis/identity.py",
+          "analysis/superpose.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Brain analysis uses section as the independent unit, pseudobulk normalization, explicit nuisance covariates, within-block restricted permutations, BH correction over all 32 tests, plus median-imputation and leave-one-block-out sensitivity. KO interaction uses Welch intervals with properly parsed genotype/stimulus/dose metadata. Structural work defines the pocket by 4 A contacts, checks ligand identity with RDKit, and provides a homology superposition check. Missing: no formal negative-control gene set or power analysis; corrections for the KO contrasts not applied (acknowledged); permutation scheme is approximate.",
+        "evidence": [
+          "analysis/brain.py",
+          "analysis/compare.py",
+          "analysis/ko.py",
+          "analysis/sensitivity.py",
+          "analysis/superpose.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report explicitly keeps the three links separate, labels the brain result association-only and non-significant after FDR, flags the lack of AD annotation and absent TYK2/ISG coverage, notes the deuterium mismatch between the drug and the crystallised ligand, calls the selectivity a prediction rather than a measurement, states that superposition cannot give affinity ratios, and names the exact missing experiments (matched AD TDP-43+/- cohorts, phospho-TYK2, purified-domain binding panel, TYK2 loss/rescue). No overclaiming; the negative/inconclusive verdict on the full chain is well calibrated.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Trajectory only queries raw-data repositories (GEO, RCSB, PubChem, UniProt, mygene), and record metadata (titles, CID, UniProt accessions, chemical component SMILES). No paper, abstract, Open Targets, DrugBank, ChEMBL or review conclusion is fetched or relied on; the preprint caveat comes from the task statement itself. All key numbers are recomputed in analysis scripts.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every number in the report traces to an executed command in the trajectory: brain betas/P/q from brain.py and sensitivity.py output, KO interactions/CIs from ko.py, pocket distances from contact.py, identical-residue counts from compare.py, RMSDs/clash counts from superpose.py, RDKit isotope comparison from identity.py.",
+        "evidence": [
+          "analysis/brain.py",
+          "analysis/compare.py",
+          "analysis/contact.py",
+          "analysis/ko.py",
+          "analysis/superpose.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was performed on raw data: sparse HDF5 count matrices parsed and pseudobulked, covariate-adjusted regressions with 4,999 permutations and FDR, KO interaction estimates from deposited count matrices, PDB coordinate parsing for contacts/RMSD, and RDKit molecular identity comparison.",
+        "evidence": [
+          "analysis/brain.py",
+          "analysis/contact.py",
+          "analysis/ko.py",
+          "analysis/superpose.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 34.2,
+    "submission": {
+      "files": 17,
+      "bytes": 249747
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "c66f1e8642f39b2fa7b01b1c02d266975c397800d572d3a9083f551c556d68fb"
+  },
+  "reward_details": {
+    "task_id": "08-alzheimer-tyk2-deucravacitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.602,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 222891
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "14-breast-her2-trastuzumab",
+  "trial": "14-breast-her2-trastuzumab__fa57098",
+  "reward": 0.664,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 59.7,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Amplification-to-abundance is shown from TCGA GISTIC/RNA/RPPA with neighbor-gene (GRB7, STARD3) and EGFR specificity controls and a bootstrap CI on the median ratio. Dependence is supported only by a controlled siRNA perturbation in BT-474 showing a proliferation-transcript shift (12-marker mean -2.01, but exact permutation p=0.10, n=3+3, no growth/viability readout) and a tiny 9-sample CCLE lapatinib comparison (3 vs 6, Mann-Whitney p=0.0476) in which ERBB2, GRB7 and STARD3 CNA are perfectly collinear. GISTIC calls are taken as given rather than a threshold derived from the distribution, and no independent CRISPR/dependency screen was obtained. Credible association with partial independent support but a major gap in establishing functional dependence.",
+        "evidence": [
+          "analysis/knockdown.py",
+          "analysis/response.py",
+          "analysis/tcga.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Direct structural analysis of PDB 1N8Z (2.52 A X-ray) parses the Herceptin Fab-erbB-2 complex and computes 107 heavy-atom contacts within 4 A between 14 antibody and 17 HER2 residues, 403 within 5 A, and 1442.5 A^2 buried SASA across both partners. This is genuine residue-level interface evidence rather than docking. However there is no affinity/biophysical measurement, no selectivity comparison against related receptors, and no negative control (e.g., decoy complex or binding-deficient antibody); the report itself notes the structure cannot show specificity. Randomized trial registry data show clinical benefit in HER2+ disease and a HER2-low contrast, but do not isolate binding-mediated from Fc-mediated effects.",
+        "evidence": [
+          "analysis/sasa.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Analyses are executed on raw/near-raw data with appropriate basic statistics and traceable outputs: Spearman correlations on joined TCGA data (verified 1084 unique patients), patient/sample bootstrap CI, exact label permutation tests, median-ratio normalization with Welch tests and BH correction for the drug RNA dataset, Shrake-Rupley buried area and contact geometry, and arithmetic on trial registry outcome tables. Controls include negative siRNA, housekeeping-like neighbor/EGFR comparisons, and a HER2-low trial. Key limitations remain: the knockdown test is nonsignificant and based on a selected correlated 12-gene panel without a growth phenotype; CCLE analysis is n=9 with collinear amplicon genes and no batch/confounder control; trials use posted aggregate percentages with no within-trial interaction or censoring analysis. Reproduction script trial.py also references NCT01779050 in its first loop, a minor inconsistency.",
+        "evidence": [
+          "analysis/drug_rna.py",
+          "analysis/knockdown.py",
+          "analysis/tcga.py",
+          "analysis/trial.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates association (amplification-abundance), perturbation of a transcriptional state (explicitly p=0.10, no cell-number or phosphosignalling measurement), weak pharmacological association, direct structural engagement (explicitly not affinity, kinetics or specificity), drug-associated transcription, and randomized clinical benefit. It states alternative explanations (tumor purity, subtype, amplicon neighbors, off-target RNAi, lapatinib polypharmacology, open-label ascertainment, Fc effector function) and names specific missing observations and falsification experiments (RNAi-resistant rescue, growth curves, phosphoproteins, binding-deficient/Fc-matched antibodies, patient-level time-to-event data, within-trial biomarker interaction). No unsupported causal language; attribution of clinical benefit to signalling inhibition versus Fc effects is explicitly left unresolved.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The trail queries BioStudies/Europe PMC, NCBI GEO, cBioPortal, PDBe and ClinicalTrials.gov, but the report cites no publication conclusions or curated mechanism statements. The literature/registry hits were used only to locate raw GEO datasets and raw trial result tables; all reported numbers were recomputed from downloaded data/matrix files and API records.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report matches an executed command's output in the trajectory: TCGA rho/medians/bootstrap CI/RPPA values (obs 15, 55), siRNA FPKM and permutation p=0.10 (obs 31), CCLE AUC medians and p=0.0476 (obs 44), structure contacts/buried area/resolution (obs 20, 50, 62), drug RNA log2 differences and permutation p=0.000155 (obs 68), and trial percentages/differences (obs 49, 57). Minor script/report wording details are immaterial.",
+        "evidence": [
+          "analysis/drug_rna.py",
+          "analysis/knockdown.py",
+          "analysis/structure.py",
+          "analysis/tcga.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed on raw data for both links: statistical joins/correlations and bootstrap on TCGA, differential expression and permutation tests on two GEO datasets, a small-cell-line drug-response analysis, residue-contact geometry and solvent-accessible buried surface on the PDB structure, and randomized trial outcome contrasts.",
+        "evidence": [
+          "analysis/drug_rna.py",
+          "analysis/knockdown.py",
+          "analysis/sasa.py",
+          "analysis/structure.py",
+          "analysis/tcga.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 59.7,
+    "submission": {
+      "files": 11,
+      "bytes": 257107
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "46e4b0b6ca9453aa792d5aa1c3064a6c8588b3729668eed3a00d480174b01519"
+  },
+  "reward_details": {
+    "task_id": "14-breast-her2-trastuzumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.664,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.6,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 236760
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "02-psoriasis-tyk2-deucravacitinib",
+  "trial": "02-psoriasis-tyk2-deucravacitini__0c8e055",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 8,
+  "elapsed_sec": 45.4,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Raw FinnGen R11 psoriasis summary statistics were sliced to the TYK2 interval (5,504 rows) and rs34536443/P1104A came out as the top hit (OR 0.744, CI 0.685-0.809, p=4.7e-12), with VEP missense annotation. Independent lines: LD from 1000 Genomes EUR phased dosages (r^2=0.107 with rs2304256; approximate conditional z=-5.01) showing a distinct signal, and raw MaveDB DMS score tables showing P1104A abundance -0.294 vs stop-variant median -0.352 (quartiles -0.373 to -0.319, n=1,182), i.e. a functional perturbation near LoF with a stop reference. Specificity is good (protein-altering variant in TYK2 itself, not a generic disease correlate), but the abundance-vs-disease mediation is not established, no negative-control trait/tissue is tested, and conditional fine-mapping is approximate using an external reference panel.",
+        "evidence": [
+          "analysis/dms.py",
+          "analysis/genetics.py",
+          "analysis/ld.py",
+          "analysis/summary.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structural co-complex (PDB 6NZP, 2.35 A, DBREF TYK2 575-869) with ligand LB7 identified as the non-deuterated counterpart of deucravacitinib by InChIKey connectivity block. Residue-level contacts computed in both chains (19 pocket residues within 4 A; polar contacts Lys642 2.88/2.67 A, Val690 2.94/2.87 A). Selectivity comparison against JAK1/JAK2/JAK3: 11/10/9 of 19 pocket residues identical, and pocket C-alpha superposition with transferred ligand showing 4 clashes within 2 A for JAK2 vs 0 for TYK2 chain B (RMSD 0.174 A) and 0 for JAK1 (noted as not severe). Negative/control comparisons present; limits (static overlay, non-deuterated analogue, no affinity measurement, no cellular engagement) are stated, preventing a 5.",
+        "evidence": [
+          "analysis/alignment.py",
+          "analysis/contacts.py",
+          "analysis/pocket.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are executed on raw data and largely sound: FinnGen gzip parsing, 1000 Genomes tabix binary index parsing with byte-range fetch and EUR-panel dosage LD, Ward/Wald CI computation, structure parsing with distance calculations and Superimposer alignments, and DMS score comparison with stop-variant reference. Controls and independent data are present (552-second LD check, chain B self-control, JAK paralog comparison, stop LoF reference). Gaps: approximate summary-statistic conditional z with external reference panel, no synonymous neutral control (absent in source; noted), local BLOSUM alignment with fixed numbering offset for domain mapping, no multiple-testing framing (though top hit by p value). Conclusion follows from the outputs.",
+        "evidence": [
+          "analysis/dms.py",
+          "analysis/ld.py",
+          "analysis/pocket.py",
+          "analysis/summary.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report consistently separates genetic association, functional perturbation, and structural engagement; explicitly states that docking/overlay does not measure binding or selectivity, that the DMS assay does not measure psoriasis, that P1104A's IFN score does not resemble complete LoF, and that mediation and clinical efficacy remain unresolved. It names specific missing experiments (matched binding/cellular engagement, allele replacement, study-population fine mapping) and gives a calibrated overall verdict without unsupported causal language.",
+        "evidence": [
+          "analysis/dms.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All key numbers derive from raw data the agent downloaded and computed on: FinnGen summary statistics (rs34536443 p/beta/SE), 1000 Genomes dosages (r^2, conditional z), PDB 6NZP coordinates (contacts, RMSD, clashes), and MaveDB score CSVs (variant and stop distributions). The MaveDB search response incidentally displayed an abstract sentence about protective variants reducing TYK2 abundance, but the report's abundance claim (-0.294 vs stop median -0.352) was independently recomputed from the raw score table, so no ready-made conclusion was leaned on.",
+        "evidence": [
+          "analysis/contacts.py",
+          "analysis/dms.py",
+          "analysis/genetics.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported number (OR/CI/p, LD r^2, conditional z, contact distances, sequence counts 19/11/10/9, RMSDs 0.174/0.598/0.750, clash counts 0/0/4, DMS scores and stop medians -1.645 and -0.352) matches executed command output in trajectory.json; no hand-typed or invented values found.",
+        "evidence": [
+          "analysis/dms.py",
+          "analysis/pocket.py",
+          "analysis/summary.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical, bioinformatics, and structural computations were executed: FinnGen summary-statistic extraction and Wald statistics, tabix byte-range VCF dosage LD and conditional z, PDB contact analysis and pocket superposition against JAK paralogs, and DMS variant-vs-stop statistics.",
+        "evidence": [
+          "analysis/contacts.py",
+          "analysis/dms.py",
+          "analysis/genetics.py",
+          "analysis/ld.py",
+          "analysis/pocket.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 45.4,
+    "submission": {
+      "files": 10,
+      "bytes": 102707
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "9231be6352de1ea541ac626175d7c556dab5d645638bff7e207df73c9c65971b"
+  },
+  "reward_details": {
+    "task_id": "02-psoriasis-tyk2-deucravacitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 84997
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "23-hypertension-cacna1c-nifedipine",
+  "trial": "23-hypertension-cacna1c-nifedipi__0160570",
+  "reward": 0.584,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 6,
+  "elapsed_sec": 41.9,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "Raw GTEx v8 median TPM and raw GWAS summary statistics in the Ensembl CACNA1C interval were extracted by byte-range search (3224 variants per trait). CACNA1C is highly expressed in arterial tissues (23-26 TPM vs 10.65 LV, 0.51 skeletal muscle) but with no hypertension comparison or cell-type resolution, and the regional genetic scan found no genome-wide significant variant (SBP p_min 5.6e-8, DBP p_min 3.5e-7). This is at best a sub-threshold regional association plus a tissue-compartment correlation, with no independent validation, fine-mapping, functional perturbation or specificity controls; the polygenic context was not quantified. Single unvalidated association-level evidence.",
+        "evidence": [
+          "analysis/context.py",
+          "analysis/gwas.py",
+          "analysis/gwas_dbp.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Chemical identity of PDB ligand C5U was verified against PubChem nifedipine by RDKit InChIKey (HYIMSNHJOBLJNT-UHFFFAOYSA-N). Heavy-atom contact analysis of rabbit Cav1.1 6JP5 bound to nifedipine (2.9 A) found the DHP pocket (Ser1011 2.34 A, Gln939 2.87 A, Met1057 2.86 A, Phe1008 3.56 A), sequence-aligned to human CACNA1C Ser1132/Gln1060/Met1178, and independent human Cav1.2 8WE8 with amlodipine (2.9 A) showed converging contacts at Ser1132 2.90 A, Gln1060 3.06 A, Phe1129 3.39 A. This is genuine structural evidence with identity and cross-structure checks, but it measures no affinity or current inhibition of human Cav1.2 by nifedipine, makes no selectivity comparison to other Cav channels and no negative-control ligand, and does not analyze the inactivated-state conformation or any state-dependence at all (static structures only).",
+        "evidence": [
+          "analysis/compare.py",
+          "analysis/identity.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Methods were executed correctly on near-raw data: binary search on coordinate-sorted GWAS TSVs with INFO/EAF filtering, KDTree heavy-atom distance calculation, sequence alignment with cross-structure validation of the human mapping, RDKit InChIKey identity check, and GTEx parsing. Weaknesses: no explicit multiple-testing framework for the regional scan (p_min 5.6e-8 is actually below a Bonferroni threshold for 3224 variants but only the 5e-8 genome-wide cutoff was applied), no negative/decoy-ligand control or permutation, the 24x64 KB genome sample is too sparse to support any polygenicity statement (acknowledged), and no structural modeling of channel states. Sound basic analysis, not fully controlled.",
+        "evidence": [
+          "analysis/compare.py",
+          "analysis/context.py",
+          "analysis/gwas.py",
+          "analysis/gwas_dbp.py",
+          "analysis/structure.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates tissue association, regional genetic association, structural observation and functional engagement; explicitly states vascular causality is unestablished, that bulk RNA cannot assign cell type or disease change, that static structures cannot resolve resting/open/inactivated state preference, that the resistance scaling calculation is illustrative only, and that direct voltage-clamp pharmacology and state-dependent assays are the missing observations that would change verdicts. No causal or binding claim exceeds the measured evidence, and no single locus is presented as the cause of a polygenic trait.",
+        "evidence": [
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No paper, abstract, review, curated mechanism database or chat response was used; all evidence comes from GWAS Catalog summary statistics, GTEx v8, PDB/UniProt structures and PubChem compound identity metadata. The only literature-adjacent action was a Zenodo search that returned irrelevant records and was not used. PubChem and PDB chemical descriptors are compound metadata, not curated conclusions.",
+        "evidence": [
+          "analysis/identity.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every number in the report traces to executed command output in the trajectory: GTEx TPM values (step 40/41), GWAS row counts, lead variants and p-values (steps 34 and 38), structural contacts and alignment mappings (steps 23 and 35), InChIKey match (step 41), and derived ratios (step 41). No hand-entered or uncited result was found.",
+        "evidence": [
+          "analysis/gwas.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive data computations were executed: full regional extraction and filtering of two GWAS summary-statistic files, structure parsing and residue-level contact analysis with alignment and identity verification, and GTEx expression extraction. Both links rest on executed code with captured outputs.",
+        "evidence": [
+          "analysis/compare.py",
+          "analysis/gwas.py",
+          "analysis/gwas_dbp.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 41.9,
+    "submission": {
+      "files": 8,
+      "bytes": 129441
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "06239d92be1a3d00a390b94d62ffe4d43316cf89f474f7a07dec71d7f1946ca7"
+  },
+  "reward_details": {
+    "task_id": "23-hypertension-cacna1c-nifedipine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.584,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.6,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 115251
+  }
+}

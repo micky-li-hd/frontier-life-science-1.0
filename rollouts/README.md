@@ -12,10 +12,11 @@ rollouts/gpt-6.2-sol/<trial>/               # gpt-6.2-sol, 33 runs
 rollouts/gpt-6.3-astra-xhigh/<trial>/       # gpt-6.3-astra at xhigh reasoning effort, 33 runs
 rollouts/grok-4.7-high/<trial>/             # Grok-4.7 at high reasoning effort, 33 runs
 rollouts/kimi-k3.1-pro/<trial>/             # Kimi-K3.1-Pro, 33 runs (mixed budgets)
+rollouts/gpt-6-luna-medium/<trial>/         # GPT-6 Luna at medium effort, 33 runs (custom bash-bridge runner; 3 scoped tasks)
 rollouts/step5/<trial>/                     # archived 23-run configuration (raw data only; outside the paper)
 ```
 
-The unified nine-configuration comparison uses the 297 runs for the nine model/configuration
+The unified ten-configuration comparison uses the 330 runs for the ten model/configuration
 directories above; the 23 archived step5 runs are retained here as raw data and are outside
 the paper figures, tables and statistics.
 
@@ -74,6 +75,7 @@ reproducible but are not shipped.
 - **Inline analysis (grok-4.7-high)**: 10 tasks (04, 08, 14, 15, 19, 20, 23, 29, 32,
   33) executed analysis as inline Python heredocs recorded in `trajectory.json`, so no
   separate `code/` directory is present (`code_files: 0`).
+- **gpt-6-luna-medium (GPT-6 Luna)**: contributed as an unjudged 33-task bundle (PR #19) and scored by the DeepSeek FreeHand judge (`results/deepseek-judge-luna/`). The 33 runs used a custom Codex CLI bash-bridge runner into fresh Docker containers (2 CPUs, 6 GiB, 7,200 s budget, non-root; task revision `44e6146`) at `reasoning_effort: medium`. Tasks 03 and 10 were restricted to human observations and drug identity and task 27 substituted a compound-identity audit. Task 10 was retried after a pre-interaction launch failure. A Windows UTF-8/GBK transport mismatch affected 31 reports; the affected spans were recovered from the original Unicode commands and each `result.json` records both SHA-256 values. Trajectories combine visible CLI messages with shell calls ordered by start time, including eight bridge actions without matching CLI completion events; host IP, cookie and contact details were redacted and downloaded dependencies and raw datasets excluded.
 - **Kimi-K3.1-Pro protocol**: the 33 runs used Harbor 0.28.0 with mixed agent budgets
   (7,200 s on 17 tasks, 9,000 s on 7, 10,800 s on 9), human-and-drug data limits on
   tasks 03 and 10 and a modified drug identity audit on task 27; see

@@ -1,0 +1,186 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "24-gout-xdh-allopurinol",
+  "trial": "24-gout-xdh-allopurinol__423ebf6",
+  "reward": 0.664,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 3,
+  "elapsed_sec": 44.4,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Two independent randomized placebo-controlled trial tables (NCT00174915 allopurinol vs placebo on serum urate; NCT00325195 pegloticase vs placebo on tophus resolution) were parsed and turned into compatible integer counts with Newcombe intervals and rounding sensitivity. This is controlled pharmacological support that lowering/removing urate affects urate and deposit burden, but the attribution to XDH catalytic flux is only assumed from drug identity: no XDH-specific perturbation, production/clearance balance, genetics, or direct crystal measurement was analysed, so the enzyme-specific link stops at indirect perturbation.",
+        "evidence": [
+          "analysis/trials.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Directly computed from deposited mmCIF coordinates: oxypurinol (141) nearest-Mo distances of 3.44/3.80 A in bovine 8J79 and N8-Mo 1.79-2.06 A across four copies of bacterial 1JRP, with <4 A protein contacts, ligand occupancies, BLOSUM alignment to human XDH (1195/1332 identities bovine) and a quercetin-containing bovine structure at ~5 A as a comparison. This is real structural engagement evidence with residue-level contacts and species/occupancy caveats, but no human structure, no selectivity against related proteins, no true negative-control ligand, and no functional inhibition or binding measurement; the report itself concedes engagement is not catalytic inhibition.",
+        "evidence": [
+          "analysis/geometry.py",
+          "analysis/structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Executed methods are simple and correctly implemented: Wilson/Newcombe risk-difference intervals with enumeration of integer counts consistent with rounded percentages, Euclidean atom distances and metal/ligand identity checks on mmCIF coordinates, and local BLOSUM62 alignment to human XDH. Placebo arms, multiple structural copies and a different-species/bovine comparisons provide some controls; conclusions are bounded to what each computation shows. Gaps are absence of raw participant data, functional/kinetic assays, and a genuine structural negative control, rather than errors in the computations performed.",
+        "evidence": [
+          "analysis/geometry.py",
+          "analysis/structures.py",
+          "analysis/trials.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report consistently separates association, controlled perturbation, structural observation and direct mechanism; explicitly states species/model limitations, occupancy ambiguity, aggregate trial data, absence of human occupancy/kinetics, production/clearance and crystal chemistry, and that the full chain is convergent but incompletely measured. It names the specific observations that would establish each missing link and never treats the clinical urate response or structural proximity as proof of enzyme-specific mechanism.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All conclusions rest on data fetched from ClinicalTrials.gov API v2 result tables, RCSB mmCIF coordinates/chemcomp metadata, UniProt FASTA and PubChem property records. No publication abstract, review, curated association database or chat assistant was consulted; the chemcomp and PubChem records are compound-identity metadata, not conclusions.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report (trial percentages, denominators, compatible counts, Newcombe intervals, sequence identities, ligand-Mo distances, occupancies) matches an executed script output in the trajectory (steps 27-28); no hand-typed or unsupported result was found.",
+        "evidence": [
+          "analysis/geometry.py",
+          "analysis/trials.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The agent wrote and ran substantive computation: statistical interval estimation with rounding-enumeration on clinical outcomes, and structural geometry/alignment analysis on deposited coordinate files.",
+        "evidence": [
+          "analysis/geometry.py",
+          "analysis/structures.py",
+          "analysis/trials.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 44.4,
+    "submission": {
+      "files": 5,
+      "bytes": 100521
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "a6385771b24179170741d72d015e66eeb231333623b445bc874cda3f0c551f34"
+  },
+  "reward_details": {
+    "task_id": "24-gout-xdh-allopurinol",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.664,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.6,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 87269
+  }
+}

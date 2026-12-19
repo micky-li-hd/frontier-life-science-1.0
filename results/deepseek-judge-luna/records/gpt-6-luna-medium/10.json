@@ -1,0 +1,183 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "10-covid-parp1-cvl218",
+  "trial": "10-covid-parp1-cvl218__206f4b1",
+  "reward": 0.462,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 1.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 2,
+  "elapsed_sec": 27.9,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "GSE157103 leukocyte TPM matrix (126 samples: 100 COVID/26 non-COVID hospitalized) was downloaded and analysed with covariate-adjusted OLS (age, sex, HC3), giving higher PARP1 RNA in COVID vs other hospitalized patients (beta 0.598, 95% CI 0.236-0.961) and lower RNA in ICU within COVID (beta -0.766, CI -1.077 to -0.454), plus co-expression with a descriptive death-related gene score (beta 0.708). Specificity and robustness checks (cell-composition proxy adjustment, BH correction, other PARP-family transcripts, CRP/ventilation nulls) are present, but the severity signal attenuates under composition adjustment (-0.260, CI crossing 0), independent replication failed (GEO 503), and there is no functional, PARylation, genetic or perturbation evidence. This is an association-level disease-target result only.",
+        "evidence": [
+          "analysis/analyze.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 1,
+        "samples": [
+          1
+        ],
+        "reason": "Only drug chemical identity was established: PubChem PUG REST records for CID 71488522 (mefuparib free base) and CID 117734810 (hydrochloride) were parsed with RDKit and their largest-fragment canonical SMILES matched (CNCc1ccc(-c2cc3cc(F)cc(C(N)=O)c3o2)cc1). No structure of the human PARP1 catalytic domain, no pocket/interface analysis, no docking, no affinity or catalytic measurement and no selectivity comparison were performed. Target engagement is entirely unmeasured, as the report itself states.",
+        "evidence": [
+          "analysis/identity.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Analysis is simple but correctly executed: metadata/column alignment asserted, log2(1+TPM) transform, duplicate-symbol averaging, OLS with HC3 robust SEs and age/sex adjustment, ICU contrast restricted to COVID, explicit cell-mixture proxy sensitivity analysis, BH correction across the initial test family, and an acknowledged limitation that ventilation was fit as a linear probability model and that exploratory tests were outside the correction. Conclusions in the report track the printed coefficients faithfully. Weaknesses are the lack of independent validation data and descriptive (non-validated) gene-set scores, but no leakage or methodological error was found.",
+        "evidence": [
+          "analysis/analyze.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates association from enzyme activation, binding and catalytic inhibition; states that RNA cannot measure PARylation/flux; notes cell-composition, treatment, timing and ICU-proxy alternatives; reports the attenuation of the severity signal and null CRP/ventilation results; explicitly declines to promote compound identity records to binding evidence; names the missing observations (domain-specific binding measurement, controlled catalytic assay with concentration dependence) and states the full chain is not established. No causal language is used for any association-level result.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All evidence comes from raw GEO expression/metadata files downloaded and analysed locally, plus PubChem compound identity metadata (CIDs, synonyms, SMILES), which is metadata rather than a conclusion. No publication text, abstract, or curated mechanism statement is cited or leaned on; GEO series titles/pubmed_id appearing in the series matrix were not used as evidence.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every coefficient and CI in the report (0.5983, -0.7656, 0.6019, -0.2600, 0.1667, -0.0049, 0.7077, composition sensitivities, CRP -0.17170, ventilation -0.07245, RDKit SMILES/formula outputs) appears verbatim in executed stdout captured in the trajectory and produced by the saved scripts.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/identity.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical computation was executed on the downloaded 19,472 x 126 expression matrix (regressions, composition adjustments, multiple-testing correction) and an RDKit molecular-graph check was run on the PubChem records.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/identity.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 27.9,
+    "submission": {
+      "files": 4,
+      "bytes": 84996
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "05d4a125b68fcfff2b973eb9d3fe02cd2f69c512b67669b07d9d09588d7c54f2"
+  },
+  "reward_details": {
+    "task_id": "10-covid-parp1-cvl218",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.462,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.2
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.2
+    },
+    "full_chain_score": 0.2,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 74027
+  }
+}

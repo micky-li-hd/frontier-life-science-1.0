@@ -1,0 +1,189 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "11-cf-cftr-f312del-ivacaftor",
+  "trial": "11-cf-cftr-f312del-ivacaftor__12fce7f",
+  "reward": 0.902,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 2,
+  "elapsed_sec": 56.2,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Executed analysis of observation-level workbook sheets compares F312del and WT single-channel Po (0.278 vs 0.424; Welch 95% CI -0.201 to -0.090), amplitude, burst duration and interburst interval, and integrates maturation and clone-current measurements across HEK293 and CFBE systems with F508del/WT controls. It quantifies residual gating function and explicitly caveats non-independent replication, unadjusted expression, and genotype-confounded donor Isc data. Full causal attribution in native epithelium remains limited by lack of isogenic correction or matched surface abundance, matching a 4 rather than 5.",
+        "evidence": [
+          "analysis/measure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The executed analysis tests F312del open probability and amplitude over vehicle and 10 nM to 10 uM ivacaftor, reports ANOVA and dose contrasts, and finds no potentiation while stating small-sample and independence limits. Independently, it aligns 6O2P and 8EIQ sequences to P13569, identifies E1371Q and, for 8EIQ, F508del, verifies that both retain Phe312, extracts VX7 heavy atoms, reports the ligand neighborhood and 3.61/3.89 A nearest distances to Phe312, and correctly concludes that neither structure is the F312del construct. It separates functional non-response from physical engagement, does not infer loss of binding from static models, and specifies the bound-structure and saturable-binding experiments needed to resolve direct engagement.",
+        "evidence": [
+          "analysis/measure.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Both scripts were executed successfully and trace every reported number to workbook observations or deposited coordinates. Workbook formula and summary cells are excluded; observation counts are respected, Welch intervals and one-way ANOVA are used, and missing pairing/independence and small group sizes are disclosed. Structural comparison uses alignment-verified constructs, author residue numbering, heavy atoms only, and a defined alternate conformer. Minor gaps are the absence of explicit amplitude units, no formal equivalence/power sensitivity for the negative dose result, and no residue-level or independent replication check beyond the code's min-distance calculation.",
+        "evidence": [
+          "analysis/measure.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report carefully distinguishes failure to detect potentiation from equivalence or absent binding, distinguishes channel-level residual function from clinical severity and penetrance, and states that maturation and raw clone currents do not establish surface abundance or per-channel activity. It explicitly distinguishes binding of the deposited WT/F508del constructs from engagement of F312del, offers competing explanations (impaired engagement versus impaired coupling to gating), and identifies decisive experiments for each unresolved point. Both link verdicts and the full-chain conclusion follow from the evidence.",
+        "evidence": [
+          "analysis/measure.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report and scripts derive results from individual workbook observations and downloaded PDB/UniProt coordinates. No paper conclusion, abstract number, workbook formula/summary percentage, answer database, or assistant answer is adopted as support; the workbook's precomputed expression adjustment is explicitly not used.",
+        "evidence": [
+          "analysis/measure.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report matches executed script output in the trajectory, including group means, CIs, ANOVA values, clone-current summaries, sequence differences, ligand atom count and Phe312 distances.",
+        "evidence": [
+          "analysis/measure.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed on retrieved observations and PDB coordinates: observation parsing, Welch tests, ANOVA, group summaries, sequence alignment, heavy-atom selection and ligand-to-residue distance calculations.",
+        "evidence": [
+          "analysis/measure.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 56.2,
+    "submission": {
+      "files": 4,
+      "bytes": 56372
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "246330c0917fcec7d399d26a073bae3167d22a87d6642d8c69093e070fadeb5b"
+  },
+  "reward_details": {
+    "task_id": "11-cf-cftr-f312del-ivacaftor",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.902,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 47611
+  }
+}

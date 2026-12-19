@@ -1,0 +1,192 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "22-asthma-adrb2-salbutamol",
+  "trial": "22-asthma-adrb2-salbutamol__1db08db",
+  "reward": 0.584,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 4,
+  "elapsed_sec": 38.4,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "Agent computed a null ADRB2 asthma-vs-control expression comparison (GSE119578, exact permutation p=0.381), a descriptive albuterol-exposure expression difference (GSE52778), and extracted a controlled clinical drug-perturbation readout of airway protection (NCT02584257 PC20 albuterol vs placebo). The only functional contraction-relaxation evidence is a drug-vs-placebo airway response that cannot isolate ADRB2, and no ADRB2-specific genetic or pharmacological perturbation or independent validation of a causal target role exists. This is an association plus a non-specific clinical drug response with a major target-identity gap.",
+        "evidence": [
+          "analysis/clinical.py",
+          "analysis/expression.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Direct parsing of deposited human ADRB2-Gs cryo-EM (7DHI) and isoprenaline comparator (7DHR) structures gives residue-level pocket contacts for salbutamol at Asp113 (2.86 A), Ser203 (2.31 A), Ser207 (2.80 A) and 69 vs 53 receptor-Gs residue pairs. Comparative contact analysis of turkey beta-1 structures (6H7M, 2Y04) shows salbutamol also occupies the beta-1 pocket, a useful selectivity-related comparison. However there is no biophysical binding/functional affinity measurement, no quantified beta-2/beta-1 selectivity margin and no negative-control ligand; selectivity remains qualitative. Structural evidence with some controls.",
+        "evidence": [
+          "analysis/interface.py",
+          "analysis/structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "All computations are executed transparently and match the reported numbers: exact enumeration permutation test for GSE119578, group-mean log2 differences for GSE52778, Biopython heavy-atom contact and interface-pair counts for four PDB structures, and parsing of ClinicalTrials.gov aggregate outcome data with recomputed mean differences checked against reported contrasts. Limitations (small n, unadjusted multiple testing, unverified donor pairing, static structures, aggregate clinical data) are stated. Sound basic analysis, but no independent validation or formal selectivity statistics.",
+        "evidence": [
+          "analysis/clinical.py",
+          "analysis/expression.py",
+          "analysis/interface.py",
+          "analysis/structures.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report consistently separates association (asthma vs control expression), non-specific clinical drug effect (PC20/FEV1), and structural engagement, explicitly notes that PC20 and FEV1 cannot identify ADRB2, that beta-1 occupancy argues against exclusive beta-2 binding, that no selectivity margin is established, and that static complexes cannot measure efficacy. It names concrete observations (selective ADRB2 loss/rescue, exposure-matched human concentration-response curves) that would change the verdict, and gives a calibrated inconclusive conclusion without overclaiming.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Evidence chains rest on raw GEO matrices, PDB coordinate files and ClinicalTrials.gov outcome records that the agent parsed and computed itself. Literature/PubMed only appears in exploratory search results with no report or analysis relying on a paper's conclusion; the report cites no publication-derived numbers.",
+        "evidence": [
+          "analysis/clinical.py",
+          "analysis/structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every numeric claim in the report (RPKM medians, log2 differences, permutation p-values, residue distances and contact lists, 69/53 interface pairs, PC20 and FEV1 contrasts, trial design/masking details) appears in executed command outputs in the trajectory.",
+        "evidence": [
+          "analysis/clinical.py",
+          "analysis/expression.py",
+          "analysis/interface.py",
+          "analysis/structures.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computations underpin both links: permutation testing on GEO expression data, group-mean differential expression, structural contact/interface analysis of four PDB models and parsing of randomized trial outcome records.",
+        "evidence": [
+          "analysis/clinical.py",
+          "analysis/expression.py",
+          "analysis/interface.py",
+          "analysis/structures.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 38.4,
+    "submission": {
+      "files": 6,
+      "bytes": 171394
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "5d11999c05813591f345d74f1ebee97a3e0b0ee4b846dad01e08739579097f65"
+  },
+  "reward_details": {
+    "task_id": "22-asthma-adrb2-salbutamol",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.584,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.6,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 160176
+  }
+}

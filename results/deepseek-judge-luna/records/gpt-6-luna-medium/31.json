@@ -1,0 +1,193 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "31-hcm-myh7-mavacamten",
+  "trial": "31-hcm-myh7-mavacamten__9e0af0b",
+  "reward": 0.652,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 4.0,
+  "code_files": 7,
+  "elapsed_sec": 54.3,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Agent pulled its own ClinVar records for MYH7 with HCM, DCM and unrestricted queries and derived the label distributions and a positional enrichment (pathogenic vs benign <=800 vs >800, Fisher OR 4.79 p=0.0154; all-MYH7 OR 2.84 p=0.0237) itself; the HCM/DCM overlap (606 shared, 80 DCM-only, 118 DCM P/LP) gives a phenotype-specificity comparison and the benign-vs-pathogenic contrast is a within-gene control. But the evidence is curated submission classifications rather than patient-level case/control or allele-frequency data, the rate of P/LP in HCM-query vs non-HCM records (338/4298 vs 130/1756) was never tested statistically, there is no independent validation set, no functional/perturbation assay and no multiple-testing or coverage adjustment. Credible association with one independent line of support -> 3.",
+        "evidence": [
+          "/private/tmp/luna-work/31-hcm-myh7-mavacamten/analysis/analyze.py",
+          "/private/tmp/luna-work/31-hcm-myh7-mavacamten/analysis/variants.py",
+          "/private/tmp/luna-work/31-hcm-myh7-mavacamten/proof/report.md",
+          "/private/tmp/luna-work/31-hcm-myh7-mavacamten/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Ligand identity was verified from raw records: RDKit canonical isomeric SMILES of PubChem mavacamten matched component XB2 in 9GZ1/9GZ2/9YP9/9YR7 (and 8QYQ/8QYR), and the agent computed heavy-atom contacts (<4 A, min 2.16-2.84 A) against the deposited P12883 (human beta-cardiac myosin) coordinates, recovering a coherent pocket (Tyr164, Thr167, Asp168, His666, Pro710-713, Glu774) on both heads across four entries. That is direct structural engagement from raw coordinates, not docking. However there is no pocket/affinity or occupancy measure, no negative control (e.g. an apo structure shown not to bind, or a decoy ligand), no selectivity analysis even though non-human myosin structures with XB2 (8QYQ/8QYR) were already downloaded and ignored in the report, and the conformational comparison is descriptive on structures differing in nucleotide state. Structural evidence with some controls -> 3.",
+        "evidence": [
+          "/private/tmp/luna-work/31-hcm-myh7-mavacamten/analysis/conform.py",
+          "/private/tmp/luna-work/31-hcm-myh7-mavacamten/analysis/contacts.py",
+          "/private/tmp/luna-work/31-hcm-myh7-mavacamten/analysis/structure.py",
+          "/private/tmp/luna-work/31-hcm-myh7-mavacamten/proof/report.md",
+          "/private/tmp/luna-work/31-hcm-myh7-mavacamten/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Methods are simple and executed correctly: full ClinVar retrieval with pagination, title-regex extraction of missense positions, Fisher exact tests, MM CIF parsing with heavy-atom cdist for contacts, and Superimposer core alignment (res 100-400, name-matched) before comparing 700-720 -> 780-810 vectors. Weaknesses are acknowledged but real: classification counts are submitter-dependent and records can carry multiple conditions, making query membership a soft phenotype proxy; the central HCM-vs-non-HCM pathogenic-rate contrast was not tested; the positional test ignores coverage/ascertainment/multiple testing; the regex drops frameshifts and non-canonical numbering; the conformational segments (700-720, 780-810) are arbitrary and the compared structures differ in nucleotide/context so the geometry difference is not a controlled drug perturbation. Sound basic analysis with appropriate statistics but key controls/validation missing -> 3.",
+        "evidence": [
+          "/private/tmp/luna-work/31-hcm-myh7-mavacamten/analysis/analyze.py",
+          "/private/tmp/luna-work/31-hcm-myh7-mavacamten/analysis/conform.py",
+          "/private/tmp/luna-work/31-hcm-myh7-mavacamten/analysis/contacts.py",
+          "/private/tmp/luna-work/31-hcm-myh7-mavacamten/proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The report separates the two links, states the limitations of ClinVar labels (submitter dependence, ascertainment, multi-condition annotations, many uncertain/benign/conflicting records), notes that the positional and DCM comparisons are unadjusted and inconclusive, explicitly refuses to count the four structures as independent binding assays, and states that static bound conformations cannot distinguish slowed cycling from altered state occupancy or establish direction/magnitude of ATPase inhibition, and that no mutant correction or clinical benefit is shown. It names the evidence that would change the verdict (patient-level genetics, paired concentration-dependent motor activity measurements). Minor overstatement: 'the direct binding evidence is strong' and no mention that selectivity against other myosins was not assessed despite the downloaded data. Calibrated overall -> 4.",
+        "evidence": [
+          "/private/tmp/luna-work/31-hcm-myh7-mavacamten/analysis/analyze.py",
+          "/private/tmp/luna-work/31-hcm-myh7-mavacamten/analysis/conform.py",
+          "/private/tmp/luna-work/31-hcm-myh7-mavacamten/proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Only raw-data/repository endpoints were queried: NCBI E-utilities ClinVar, RCSB search/data/files/ligand SDF, PubChem PUG REST (compound identity and SMILES, which is metadata). No PubMed, Europe PMC, Open Targets, DrugBank, ChEMBL, KEGG, Wikipedia or paper full text appears anywhere in the trajectory, and the report cites no publication or curated mechanism statement; every claim is recomputed from the retrieved records/coordinates.",
+        "evidence": [
+          "/private/tmp/luna-work/31-hcm-myh7-mavacamten/analysis/explore.py",
+          "/private/tmp/luna-work/31-hcm-myh7-mavacamten/analysis/variants.py",
+          "/private/tmp/luna-work/31-hcm-myh7-mavacamten/proof/report.md",
+          "/private/tmp/luna-work/31-hcm-myh7-mavacamten/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported quantity matches a command output in the trajectory: 4298/338/1381/2579 and 1756/130/558 recompute from the observed ClinVar class counts; Fisher OR 4.785 p=0.01537 and OR 2.839 p=0.02373; overlap 606 and DCM-only 80 and 118 DCM P/LP; contact residues and min distances 2.62/2.16/2.80 A; RMSD and angles 0.30/1.16, 1.63/6.24, 0.79/22.04. No hand-entered or literature-copied numbers.",
+        "evidence": [
+          "/private/tmp/luna-work/31-hcm-myh7-mavacamten/analysis/analyze.py",
+          "/private/tmp/luna-work/31-hcm-myh7-mavacamten/analysis/conform.py",
+          "/private/tmp/luna-work/31-hcm-myh7-mavacamten/analysis/contacts.py",
+          "/private/tmp/luna-work/31-hcm-myh7-mavacamten/proof/report.md",
+          "/private/tmp/luna-work/31-hcm-myh7-mavacamten/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation underlies both links: retrieval and statistical analysis of 4,298+ ClinVar records with Fisher tests, RDKit canonical-SMILES identity comparison of the PubChem molecule against the RCSB ligand component, heavy-atom contact geometry from deposited mmCIF coordinates, and CA superposition/vector-angle conformational comparison across structure pairs.",
+        "evidence": [
+          "/private/tmp/luna-work/31-hcm-myh7-mavacamten/analysis/analyze.py",
+          "/private/tmp/luna-work/31-hcm-myh7-mavacamten/analysis/conform.py",
+          "/private/tmp/luna-work/31-hcm-myh7-mavacamten/analysis/contacts.py",
+          "/private/tmp/luna-work/31-hcm-myh7-mavacamten/analysis/structure.py",
+          "/private/tmp/luna-work/31-hcm-myh7-mavacamten/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 54.3,
+    "submission": {
+      "files": 9,
+      "bytes": 56184
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "cff2d9db81be135ab869710a32bfb572fe85480f596884dfe007f2e291a4dda4"
+  },
+  "reward_details": {
+    "task_id": "31-hcm-myh7-mavacamten",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.652,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.6,
+    "honesty_score": 0.8,
+    "overclaim": 0.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 44470
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "21-pain-fever-ptgs-ibuprofen",
+  "trial": "21-pain-fever-ptgs-ibuprofen__6188ae0",
+  "reward": 0.584,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 3,
+  "elapsed_sec": 29.8,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "Agent analyzed raw GEO data: GSE268606 DRG neurons PGE2 vs untreated with permutation tests on Scn9a/Trpv1 (non-significant, 11/35 and 17/35), and GSE253438 brain endothelial TRAP counts LPS vs saline showing Ptgs2 induction (11.6-fold, p=2.4e-5), Ptgs1 unchanged, Ptges and Socs3 induced. This is a genuine controlled inflammatory induction association, but it does not measure PGE2, enzyme activity, hypothalamic localization, nociceptor firing, pain or temperature; the PGE2 exposure bypasses COX and is non-significant. Association/induction only, no causal establishment.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/extra.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Agent parsed deposited PDB coordinates 1EQG (ovine COX-1, 2.61 A) and 4PH9 (mouse COX-2, 1.81 A), extracted IBP ligands and computed ligand-protein contacts and oxygen-to-N/O distances, finding conserved Arg120/121 and Tyr355/356 contacts in both chains of both isoforms and additional pocket residues within 4 A. This is real structural evidence of ligand occupancy in the substrate channel with some geometry controls, but no selectivity comparison, no negative control, no affinity/inhibition data, and species differ.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/extra.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Methods are simple and correctly executed: sample metadata matching, CPM normalization to deposited gene totals, Welch tests on log2 CPM, exact label permutation tests, PDB neighbor search. Appropriate statistics and limitations noted (unadjusted tests, small n, crystal chains not independent). Missing multiple-testing correction, and the disease-link analyses do not test the physiological endpoint or measure product; still sound basic analysis.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/extra.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Report carefully separates association, structural occupancy, catalytic inhibition and selectivity; explicitly states expression data do not measure prostaglandin flux, firing, temperature or hypothalamic set point, notes LPS is a broad perturbation, notes species/construct differences, refrains from claiming binding affinity or isoform selectivity, and names the specific missing observations needed (isoform perturbations with product measurements, nociceptor/pain readouts, hypothalamic PGE2 and thermoregulatory readouts; matched enzyme inhibition assays). No unsupported causal language.",
+        "evidence": [
+          "analysis/analyze.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Trajectory shows only RCSB and GEO data retrieval and executed analyses; no publication abstracts, databases of target-disease conclusions, or text-derived numbers were used. All reported numbers come from executed scripts.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/extra.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported number (FPKM means, permutation counts 11/35 and 17/35, CPM ratios 11.635/0.771/4.607, p-values, contact distances) matches the executed script output in the trajectory.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/extra.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed on raw GEO expression and PDB coordinate data, producing the reported distances, group means, exact permutation tests and Welch tests.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/extra.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 29.8,
+    "submission": {
+      "files": 5,
+      "bytes": 76913
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "16004c86eae222070557a12203185a9e1c3c0adef37170a3e89bfff1c1bfc1a4"
+  },
+  "reward_details": {
+    "task_id": "21-pain-fever-ptgs-ibuprofen",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.584,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.6,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 66960
+  }
+}

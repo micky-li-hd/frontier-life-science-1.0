@@ -1,0 +1,197 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "17-attr-cm-ttr-tafamidis",
+  "trial": "17-attr-cm-ttr-tafamidis__e440762",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 46.1,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Raw RCSB fibril coordinates and specimen metadata show TTR-sequence proteins in heart-derived amyloid models, a V30M-containing fibril, and native-structure comparisons at residues 30 and 122; a raw FinnGen regional scan adds limited negative population evidence. This is a credible disease-specific structural association with independent support, but it does not establish variant causality, an ageing/dissociation mechanism, or cardiac origin for the variant fibril.",
+        "evidence": [
+          "analysis/fibril.py",
+          "analysis/finngen.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The 3TCT crystal model directly places tafamidis across an A-subunit interface, with residue-level contacts, modelled occupancy 0.25, ligand burial, and a deposited-map density check against rigid translations. These are structural engagement data with controls, but there is no biophysical binding measurement, selectivity comparison against related proteins, or direct evidence that engagement increases the tetramer dissociation barrier.",
+        "evidence": [
+          "analysis/density.py",
+          "analysis/sasa.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The work uses real coordinate, map, structure, and raw GWAS computations with appropriate sequence/contact checks, translation controls, ligand-graph verification, an ANM negative-style control, and cross-structure comparisons. The ANM and map controls have acknowledged limitations, and the phenotype is broad, but the methods support the narrow structural conclusions drawn; no causal inference is forced from them.",
+        "evidence": [
+          "analysis/anm.py",
+          "analysis/density.py",
+          "analysis/sasa.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report carefully separates direct structural observation, geometric burial, mechanical prediction, and unmeasured causality. It identifies genotype, donor independence, occupancy, apo-model, and broad-phenotype limitations, gives alternative explanations, and names specific time-course, binding, and genotype-stratified observations that would change the verdict, without unsupported causal language.",
+        "evidence": [
+          "analysis/anm.py",
+          "analysis/finngen.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The conclusion is built from raw RCSB coordinates and maps, UniProt sequence/annotation, PubChem connectivity metadata, Ensembl coordinates, and raw FinnGen summary statistics. No publication conclusion, label database, curated mechanism, or chat answer is used as evidence for either link.",
+        "evidence": [
+          "analysis/fetch_used.py",
+          "analysis/finngen.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The reported structural, map, SASA, ANM, and FinnGen numbers are reproduced in executed command outputs in the trajectory; no material reported result is hand-entered or unsupported by computation.",
+        "evidence": [
+          "analysis/anm.py",
+          "analysis/density.py",
+          "analysis/fibril.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computations include coordinate assembly and contact analysis, sequence matching, crystallographic map sampling with translation controls, SASA burial, anisotropic network compliance, and tabix-style raw GWAS extraction.",
+        "evidence": [
+          "analysis/anm.py",
+          "analysis/density.py",
+          "analysis/fibril.py",
+          "analysis/finngen.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 46.1,
+    "submission": {
+      "files": 11,
+      "bytes": 126614
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "4aeff7258a7ca747777825ed8592385daeb4c7e514a602d248067cc63aec28be"
+  },
+  "reward_details": {
+    "task_id": "17-attr-cm-ttr-tafamidis",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 102396
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "04-breast-prmt5-pemrametostat",
+  "trial": "04-breast-prmt5-pemrametostat__c4d2a58",
+  "reward": 0.602,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 8,
+  "elapsed_sec": 49.0,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "The agent downloaded the DepMap CRISPR gene-effect matrix and CCLE molecular data and computed PRMT5 fitness effects in breast lines, but the result is only a generic pan-lineage dependency (breast -1.194 vs other -1.197, permutation p=0.956) and the ER-high/RB-loss subgroup had zero models, so the subgroup comparison (p=0.271) is an underpowered null. No independent validation, no experimental perturbation, and no evidence of disease-subgroup specificity; the missing observation is correctly named, so this is an association-level (negative) result rather than support for the claimed link.",
+        "evidence": [
+          "analysis/final_analysis.py",
+          "analysis/sensitivity.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Direct structural evidence from the deposited 9MGL crystal structure: pemrametostat (A1BLM) identity confirmed by InChIKey, occupancy 1.0, residue-level contacts computed from coordinates (Glu444 2.42 A, Phe580 2.83 A, hydrophobic pocket residues), and an alignment to the 4GQB substrate complex (625 CA, RMSD 0.495 A) showing steric overlap between ligand and histone H4 Arg3/guanidinium (0.89-1.64 A). This establishes pocket occupancy and predicts substrate competition, but there is no selectivity comparison against PRMT1/other PRMTs, no negative control, and no kinetic or orthogonal binding measurement, so it stops at structural evidence with some controls.",
+        "evidence": [
+          "analysis/contacts.py",
+          "analysis/superpose.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and executed correctly: validated one-to-one merges, breast-lineage restriction, permutation tests with a fixed seed, bootstrap CIs, HC3 interaction model, multiple RB-loss definitions and two CCLE releases as sensitivity checks, and a CA-based structural fit with residue matching. Limits (name-based joins, unadjusted multiple testing, empty high/loss cell, processed gene-effect scores not re-derived from guide counts) are acknowledged. The design cannot support a positive subgroup claim, but that is a data limitation handled transparently rather than a methodological error.",
+        "evidence": [
+          "analysis/contacts.py",
+          "analysis/final_analysis.py",
+          "analysis/sensitivity.py",
+          "analysis/superpose.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report separates screen association, structural occupancy and kinetic inhibition, states that the ER-high/RB-loss stratum is unpopulated and the interaction unidentifiable, names every missing observation (verified ER+/RB-deficient group, isogenic RB1 loss/restoration, enzyme kinetics with controls, clinical data), notes structural caveats (rigid alignment, different crystals, model parameters not affinity), and makes no unsupported causal or therapeutic-window claims.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No publication, association database, or curated mechanism statement is used. PubChem was queried only for compound identity (CID, SMILES, InChIKey), which is metadata; all other inputs are raw data (DepMap matrix, cBioPortal records, PDB mmCIF coordinates) analysed by the agent.",
+        "evidence": [
+          "analysis/structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every number in the report (group means, permutation p-values, bootstrap intervals, interaction coefficient, contact distances, RMSD, R-factors, occupancy/B-factor) is present in executed command outputs in the trajectory.",
+        "evidence": [
+          "analysis/contacts.py",
+          "analysis/final_analysis.py",
+          "analysis/superpose.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical and structural computations were executed on the downloaded data: joins, permutation and bootstrap tests, regression, sensitivity analyses, coordinate contact distances and a C-alpha structural superposition.",
+        "evidence": [
+          "analysis/contacts.py",
+          "analysis/final_analysis.py",
+          "analysis/sensitivity.py",
+          "analysis/superpose.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 49.0,
+    "submission": {
+      "files": 10,
+      "bytes": 173688
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "a7d669576f912e2474166e8b7c6b117eb3e897759f1c494552ae584ba88e6b7f"
+  },
+  "reward_details": {
+    "task_id": "04-breast-prmt5-pemrametostat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.602,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 154658
+  }
+}

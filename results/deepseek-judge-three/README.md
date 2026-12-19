@@ -1,7 +1,9 @@
 # DeepSeek-V4.1-Flash-1214 judge for Kimi-K3.1-Pro, DeepSeek-V4.1-Flash-1214-high and Grok-4.7-high
 
 This directory is the three-configuration extension to [../deepseek-judge](../deepseek-judge/README.md);
-the paper's unified nine-configuration comparison concatenates the two score tables (297 scores total).
+the GPT-6-Luna-medium batch (33 scores) is in
+[../deepseek-judge-luna](../deepseek-judge-luna/README.md), and the paper's unified
+ten-configuration comparison concatenates the three score tables (330 scores total).
 
 99 rollouts (3 configurations × 33 tasks) were scored once each with DeepSeek-V4.1-Flash-1214
 (`deepseek-v4-1-flash-1214-261214`, Ark API) using the FreeHand verifier path from `main`
@@ -24,11 +26,11 @@ Dimension means (disease-target / drug-target / method / honesty):
 
 Notes:
 - `strict` = `positive_success` and `full_chain_verdict == "supported"`.
-- The sibling six-configuration table in `results/deepseek-judge/` contributes 29 strict closures of its 198 scores (including the doubao-seed-evolving replacement rerun); together the two tables total 34 strict closures of 297 scores.
+- The sibling six-configuration table in `results/deepseek-judge/` contributes 29 strict closures of its 198 scores (including the doubao-seed-evolving replacement rerun) and the GPT-6-Luna-medium table contributes 2 of 33; together the three tables total 36 strict closures of 330 scores.
 - All 5 answer-lookup gates for DeepSeek-V4.1-Flash-1214-high and all 3 for Kimi-K3.1-Pro are
   judge policy decisions about using PubChem BioAssay / FDA review tables / compiled activity
   records as key drug-target numbers; no fabricated-results or no-real-computation gates fired.
 - Kimi-K3.1-Pro was also scored by Kimi-K3.1-Pro and GLM-5.3 in
-  `results/kimi-k3.1-pro/` (outside the unified nine-configuration leaderboard); judge dependence is visible on
+  `results/kimi-k3.1-pro/` (outside the unified ten-configuration leaderboard); judge dependence is visible on
   the answer-lookup gates (DeepSeek judge gates 02/03/28 vs Kimi judge only 28).
 - Raw per-trial judged records are under `records/<run>/<task>.json`.

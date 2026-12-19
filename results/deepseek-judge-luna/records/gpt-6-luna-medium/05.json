@@ -1,0 +1,192 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "05-asthma-il4r-dupilumab",
+  "trial": "05-asthma-il4r-dupilumab__3dccb08",
+  "reward": 0.584,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 7,
+  "elapsed_sec": 46.0,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "Agent pulled the chr16 region (1,373 rows, 611 in gene body) from Pan-UKB asthma phecode 495 summary statistics via tabix byte-range; strongest gene-body variant 27349168 C>T beta 0.066, -log10p 11.58, 42 rows at p<5e-8, and rs1805010 missense A>G p=10^-7.3 while rs1801275 was null. This is a genuine locus-level association with a coding annotation, but it is a single association with no independent validation: no fine-mapping/clumping, no cis-eQTL colocalization, no MR, no phenotype/pathway control, and no specificity test against neighbouring genes. Causal regulation and Th2 mediation are correctly left unestablished.",
+        "evidence": [
+          "analysis/genetics.py",
+          "analysis/region.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "From deposited coordinates the agent computed a residue-level epitope of 12 receptor residues in 6WGL (95 atom pairs to heavy chain A, 26 to light chain B at 4 A), superposed IL4R from 1IAR, 3BPO and 3BPN (168/153/150 CA pairs, RMSD 1.38/1.52/1.58 A), and showed the native IL-4/IL-13 contact residues map onto 5-6 of the antibody epitope residues and that the rigidly transformed ligands clash with the Fab (351/1048, 279/725, 353/1022 atoms <2 A, min 0.17 A). This is direct structural evidence of engagement and interface masking, with independent structures as a check, but there is no selectivity comparison against related receptors, no negative-control Fab or decoy region, and no affinity/competition measurement.",
+        "evidence": [
+          "analysis/interface.py",
+          "analysis/overlap.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "GWAS extraction pair-matched the tabix and HTTP byte-range blocks and used the documented meta beta/SE/-log10p columns correctly (verified directly against the row dump); correlated variants were not counted as independent signals and multiallelic allele handling was flagged. Structure work used sequence-guided CA matching with iterative >3 A outlier removal, reported RMSD, and replicated the IL-4 result on a second independent structure. Gaps: no LD clumping, conditional analysis or colocalization; no permutation/null model for the 2 A steric-clash cutoff (large relative to the 1.4-1.6 A alignment RMSD); waters/glycans and receptor chain C excluded without sensitivity analysis.",
+        "evidence": [
+          "analysis/genetics.py",
+          "analysis/interface.py",
+          "analysis/overlap.py",
+          "analysis/region.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report states each link's evidence level explicitly, separates genetic association from causal regulation/mediation and from direct structural engagement, lists LD, neighbouring genes, protein-function and Th2-mediation as unresolved alternatives, names the exact missing observations (fine-mapped asthma+eQTL colocalization, controlled perturbation with rescue, affinity/competition and signalling assays), and concludes the full causal chain is not established. No unsupported causal or binding-affinity language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All claims come from data the agent fetched and analysed: Pan-UKB asthma summary statistics, Ensembl lookup/VEP allele consequences, PDB coordinates for 6WGL/1IAR/3BPO/3BPN. PDB chain identities and gene coordinates are metadata/animation, not a curated conclusion; no paper, abstract, database association record or review is cited as support for either link.",
+        "evidence": [
+          "analysis/interface.py",
+          "analysis/region.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report was traced to an executed command output in the trajectory: 1,373/611 rows, 42 rows p<5e-8, 11.58/0.06623/0.009464, rs1805010 0.04705/0.008628/7.306, rs1801275 -0.02172/1.43, 12 epitope residues, 95/26 atom pairs, 168/153/150 CA pairs at 1.38/1.52/1.58 A, 351/1048, 279/725, 353/1022 atoms <2 A, and shared residue sets [41,43,67,69,71,72] and [41,67,69,71,72].",
+        "evidence": [
+          "analysis/genetics.py",
+          "analysis/interface.py",
+          "analysis/overlap.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed on raw data for both links: BGZF tabix bin decoding with HTTP byte-range extraction and locus statistics from asthma GWAS summary statistics, and sequence alignment, rigid-body superposition and contact/steric analysis on PDB coordinate files.",
+        "evidence": [
+          "analysis/genetics.py",
+          "analysis/interface.py",
+          "analysis/overlap.py",
+          "analysis/region.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 46.0,
+    "submission": {
+      "files": 9,
+      "bytes": 156571
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "d4582c9f2306135d106ede7f4011948389d79cdb6fb90db5bcbc9e317af58017"
+  },
+  "reward_details": {
+    "task_id": "05-asthma-il4r-dupilumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.584,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.6,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 145064
+  }
+}

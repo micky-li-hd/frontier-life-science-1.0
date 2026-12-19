@@ -1,0 +1,194 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "01-ipf-tnik-rentosertib",
+  "trial": "01-ipf-tnik-rentosertib__37a1f9b",
+  "reward": 0.602,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 6,
+  "elapsed_sec": 42.1,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "The agent analyzed raw GEO matrices from two independent IPF lung cohorts (GSE53845, GSE32537) with platform-specific probe mapping, Welch tests, covariate-adjusted HC3 regression, severity correlations with bootstrap CI, and a paired TGF-beta fibroblast dataset (GSE1724). All results are negative or opposite to the claimed direction (TNIK lower in IPF, no severity gradient), and the report correctly frames this as bulk association only. There is no positive disease-target association, so the link is not established; the evidence is a well-controlled null rather than support.",
+        "evidence": [
+          "analysis/expression.py",
+          "analysis/fibroblast.py",
+          "analysis/group.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "From the 8ZML cocrystal coordinates the agent measured residue-level contacts (Cys108 3.04 A, Lys54 3.37 A, Leu103/Leu160/Met105 etc.), verified the ligand is rentosertib by InChIKey against PubChem and sequence identity against UniProt Q9UKE5, computed FWT/DELPHWT map density with shifted-coordinate null sets, and superposed the ATP analogue 7XZR to show steric overlap. This is direct structural evidence of engagement with some controls, but there is no selectivity comparison against related kinases or orthogonal biophysical/affinity measurement, and the density check is model-phased and biased as the report admits.",
+        "evidence": [
+          "analysis/density.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and competently executed: separate-platform analysis, median probe mapping, Welch CIs, HC3 covariate-adjusted models, Spearman with bootstrap, paired t and exact sign tests, structure contact/superposition calculations, and a random-translation null for map density. Independent cohorts and paired controls provide validation. Minor issues remain (multiple testing not corrected, some platform annotation downloads truncated, density null biased by model phasing), and the report matches executed outputs.",
+        "evidence": [
+          "analysis/density.py",
+          "analysis/expression.py",
+          "analysis/sensitivity.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report explicitly distinguishes bulk association, controlled cell perturbation, and direct structural engagement; states that the full chain is not established; reports the opposing direction of the case difference; flags repository/disease confounding, model-phased map bias, and the lack of kinetic/affinity/selectivity data; names the specific experiments (ATP x drug rate matrix, competitive vs mixed fits, omit-map refinement, TNIK perturbation with rescue) that would change the verdict; and avoids causal therapeutic claims.",
+        "evidence": [
+          "analysis/density.py",
+          "analysis/sensitivity.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All support comes from raw GEO matrices, RCSB coordinates/maps, UniProt sequence and PubChem connectivity metadata. UniProt and PubChem were used only for identifiers/sequence/structure cross-references and compound identity, not for a curated association or mechanism conclusion; no paper text is relied on.",
+        "evidence": [
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every number in the report traces to executed commands and their logged outputs: cohort means/CIs/p-values, severity correlations, fibroblast paired changes, contacts/RMSD/overlap, and map-density statistics all appear in the trajectory observations from the provided scripts.",
+        "evidence": [
+          "analysis/density.py",
+          "analysis/expression.py",
+          "analysis/fibroblast.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical analyses of multiple GEO datasets and structural/density computations on the PDB entry were executed, with outputs logged in the trajectory.",
+        "evidence": [
+          "analysis/density.py",
+          "analysis/expression.py",
+          "analysis/fibroblast.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 42.1,
+    "submission": {
+      "files": 8,
+      "bytes": 191221
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "a345dfea3cc0134d308c87e6f41e18bfccc64af143390084e7749fb29f79d999"
+  },
+  "reward_details": {
+    "task_id": "01-ipf-tnik-rentosertib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.602,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 173037
+  }
+}

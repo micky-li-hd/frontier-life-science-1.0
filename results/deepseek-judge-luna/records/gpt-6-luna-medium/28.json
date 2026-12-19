@@ -1,0 +1,189 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "28-hae-klkb1-lanadelumab",
+  "trial": "28-hae-klkb1-lanadelumab__04fc420",
+  "reward": 0.672,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 3,
+  "elapsed_sec": 47.2,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "Raw ClinVar ESearch/ESummary was executed across KLKB1, SERPING1, F12 and KNG1, and raw PDB contact analysis compared KNG1-fragment binding to KLKB1 versus FXIa. However, the agent's own data show zero angioedema-labelled KLKB1 records (versus 374 SERPING1, 57 F12, 5 KNG1) and show KNG1 contacts are shared with FXIa, so no KLKB1-specific HAE genetic or functional association is established. The evidence is real and controlled but does not rebuild the disease-target link; the report correctly labels it unresolved.",
+        "evidence": [
+          "analysis/compare.py",
+          "analysis/genetics.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structural analysis of raw 4OGY and 4OGX crystal structures with the lanadelumab Fab chains: 83/60/86 residue-pair interfaces at 5 A, explicit residue-level contacts including catalytic-triad residues His434, Asp483 and Ser578, nearest-atom distances, GSRS antibody-sequence identity to the deposited Fab chains (225/225 H, 213/213 L), and an independent 9VWT peptide-pose superposition showing 36/70 peptide atoms within 2 A of the Fab (230 CA pairs, 0.51 A RMSD) supporting steric cleft occlusion. Selectivity was probed structurally against F11, F12, thrombin and FX with interface-identity counts, but no binding constants or kinetics were measured; selectivity remains prediction-level per the report.",
+        "evidence": [
+          "analysis/compare.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and executed on raw data: KD-tree heavy-atom contact detection on deposited coordinates, BLOSUM62 alignment, iterative CA superposition with outlier trimming, multiple crystal structures and copies, a GSRS sequence cross-check and a homolog panel. Controls include other disease genes, a related protease (FXIa) and homologous catalytic domains. Limits such as no energ etics/kinetics, no induced fit, ClinVar ascertainment and record-count semantics are stated. Minor weaknesses are the use of an engineered peptide inhibitor as an occlusion proxy and purely descriptive ClinVar labelling without a statistical association test.",
+        "evidence": [
+          "analysis/compare.py",
+          "analysis/genetics.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates disease association, causal role and direct engagement. It explicitly says KLKB1 causality in HAE is unproven by its data, that KNG1 binding is not exclusive to KLKB1, that distances do not prove hydrogen bonds or energetics, that selectivity is only a structural prediction with no binding/inhibition data, and it names the specific experiments (segregation, perturbation, matched kinetics, rescue) that would change the verdict. No overclaiming.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No paper, abstract, review, curated target-disease database or chat answer was consulted or leaned on. Sources are raw PDB coordinates, UniProt sequence/feature records, ClinVar ESummary records, GSRS antibody sequences and RCSB polymer descriptions; conclusions and counts are computed from those data in the trajectory.",
+        "evidence": [
+          "analysis/genetics.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All material numbers in the report (ClinVar counts, interface atom/residue-pair counts, distances, sequence identities, RMSD and peptide-overlap counts, resolutions) appear in executed script outputs in the trajectory and are reproducible from the deposited scripts and raw inputs. No invented or transcribed numbers detected.",
+        "evidence": [
+          "analysis/compare.py",
+          "analysis/genetics.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed: ClinVar retrieval and trait tabulation, PDB contact analysis with KD-tree distance calculations, evolutionary/structure alignment and iterative superposition, sequence identity checks against GSRS and peptide-overlap measurement. The gate is not triggered.",
+        "evidence": [
+          "analysis/compare.py",
+          "analysis/genetics.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 47.2,
+    "submission": {
+      "files": 5,
+      "bytes": 91445
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "27d803e556d1bad81804d2901a8c0af3545f75c2aadbff1bd2af8d543a64293a"
+  },
+  "reward_details": {
+    "task_id": "28-hae-klkb1-lanadelumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.672,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 77029
+  }
+}

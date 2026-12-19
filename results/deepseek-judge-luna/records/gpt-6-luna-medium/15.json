@@ -1,0 +1,191 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "15-nsclc-egfr-osimertinib",
+  "trial": "15-nsclc-egfr-osimertinib__a52ce45",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 6,
+  "elapsed_sec": 44.1,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Raw Project Score CRISPR fitness (3 activating vs 34 no-EGFR-call lung adenocarcinoma models) and raw GDSC2 osimertinib response (4 vs 48) were independently joined to curated mutation calls. Osimertinib shows strong mutant-selective cellular response (median LN_IC50 -3.29 vs 2.12, MW p=7.4e-6; AUC 0.52 vs 0.96) with camptothecin negative control (p=0.56) and gefitinib/erlotinib/afatinib positive controls; CRISPR knockout is directionally consistent (-2.50 vs 0.19) but non-significant (p=0.13) and heterogeneous, with KRAS and RPL5 guide controls. Multiple independent perturbation lines plus specificity controls, though the comparison is small and non-isogenic and 'no EGFR call' is an imperfect wild-type proxy.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/controls.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Ligand identity was verified by InChIKey match between PubChem osimertinib and RCSB YY3, and deposited coordinates were parsed directly: 6JWL (annotated L858R) has a modeled covalent Cys797 SG-C9 bond at 1.80 A with a _struct_conn covalent record, while 4ZAU (wild-type, non-covalent snapshot) has no covalent connection and 3.35 A separation. Ten YY3 entries were inspected, including the C797S structure with no adduct. This is direct structural evidence of covalent engagement in a mutant construct plus a wild-type comparison/negative control, but no biochemical mutant-vs-WT selectivity measurement; the report explicitly limits the claim to a snapshot.",
+        "evidence": [
+          "analysis/structures.py",
+          "analysis/verify.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and correctly executed: SIDM-ID joins, QC-passing screen filter, averaging across sources/duplicate drug rows, Mann-Whitney tests with 5000-resample bootstrap CIs, negative-control drug and control-gene guides, InChIKey ligand verification, and direct coordinate distance/covalent-record checks across multiple structures. No multiple-testing correction (explicitly labeled exploratory), no isogenic controls, and the bulk-download resumable range-fetch scripts executed successfully. Conclusions follow from outputs.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/controls.py",
+          "analysis/structures.py",
+          "analysis/verify.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report sharply distinguishes association, functional dependency, cellular response and direct structural engagement; reports the non-significant CRISPR test and heterogeneous deletion lines; states that absence of a mutation call is not wild type, that fitted IC50 can extrapolate, that a crystal snapshot cannot establish affinity or reaction rate, that no exon 19 deletion structure was analyzed, and that allele-specific causation and biochemical selectivity remain unresolved. No unsupported causal language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No literature, paper abstracts, or curated target-disease databases were consulted. PubChem and RCSB were queried only for compound identity and atomic coordinates, which are database metadata/raw data, and all conclusions were recomputed from downloaded tables and CIF coordinates.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/verify.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported statistic traces to executed script output in the trajectory: group sizes, medians, bootstrap CIs, MW p-values, control-gene/control-drug results, the 1.8014 A and 3.3502 A distances, and structural annotations. The minor median-difference rounding (-2.6969 vs printed medians) is arithmetic and cannot change any conclusion.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/structures.py",
+          "analysis/verify.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computations support both links: genome-scale CRISPR fitness aggregation, GDSC2 drug-response statistics with controls, and CIF coordinate parsing for covalent contact and ligand identity.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/controls.py",
+          "analysis/structures.py",
+          "analysis/verify.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 44.1,
+    "submission": {
+      "files": 8,
+      "bytes": 145208
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "16070ab60bbcf7e2af5563285c0ee16dc0b6e7d01e2913d812adda640057a58c"
+  },
+  "reward_details": {
+    "task_id": "15-nsclc-egfr-osimertinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 127748
+  }
+}

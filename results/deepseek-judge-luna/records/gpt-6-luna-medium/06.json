@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "06-alzheimer-gls-crizotinib",
+  "trial": "06-alzheimer-gls-crizotinib__b90bd89",
+  "reward": 0.542,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 1.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 14,
+  "elapsed_sec": 54.9,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Raw GEO series matrices (GSE1297 CA1 n=31; GSE106241 temporal cortex n=60) were analysed directly: GLS probe 203159_at tracks Braak stage (rho -0.493, p=0.0048) with an age/sex/PMI-adjusted HC3 slope (-0.198, CI -0.312,-0.085), and the second cohort shows a weaker unadjusted association (rho -0.289, p=0.025) that becomes inconclusive after adjustment (-0.068, CI -0.215,0.078). Probe-level disagreement, a paired-donor check that correctly disqualified GSE28146 as independent replication, and marker correlations (GFAP -0.820/-0.690; SYN1 +0.833/+0.812; glutamate transporters weak) provide specificity context. However the association is bulk-tissue, co-varies strongly with GFAP/neuronal markers, and no cell-type-resolved, functional or genetic perturbation evidence is given, so this is a credible replicated association with limited specificity, not a mechanism.",
+        "evidence": [
+          "/app/analysis/brain.py",
+          "/app/analysis/brain106.py",
+          "/app/analysis/paired.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 1,
+        "samples": [
+          1
+        ],
+        "reason": "No evidence that crizotinib engages GLS. The executed work is a negative RCSB archive search (50 human-GLS structures, 35 non-polymer components, no InChIKey match to crizotinib) plus a controlled-but-null Crizotinib vs vehicle expression-contrast comparison in A549 lung cells against brain Braak statistics (rho -0.023/-0.022 and +0.041, permutation p 0.371/0.143). These are legitimate negative/indirect checks, but there is no pocket definition, docking, structural contact analysis, binding measurement or biophysical assay of crizotinib with GLS; the report explicitly states direct engagement is unproven.",
+        "evidence": [
+          "/app/analysis/ligands.py",
+          "/app/analysis/reversal.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Data handling is sound: raw GEO matrices parsed, log2 after flooring at 1, probe-to-gene mapping with highest-median probe selection, ordinal Braak Spearman correlations, OLS with HC3 robust intervals and covariates, tied ranks, and permutation of drug labels over all 70 4-of-8 allocations preserving cross-gene dependence. Controls include independent-cohort replication, probe-level checks, marker correlations, a negative TGF-beta contrast, and explicit detection of shared donors between GSE1297 and GSE28146 (avoiding pseudoreplication). Limitations remain (nominal unadjusted p-values, no cell-composition correction in the main regressions, cross-tissue/platform signature comparison with n=4 per group), but the methods are correctly executed and the conclusions follow from the outputs.",
+        "evidence": [
+          "/app/analysis/brain.py",
+          "/app/analysis/brain106.py",
+          "/app/analysis/paired.py",
+          "/app/analysis/reversal.py",
+          "/app/analysis/reversal106.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report consistently separates bulk association, mechanism, and direct engagement. It flags probe disagreement, the inconclusive adjusted GSE106241 estimate, GSE28146 non-independence, cell-composition/neuronal-loss confounding, the imperfection of GFAP as a proxy, the absence of glutamate measurements, the null reversal result, the cross-tissue/platform caveat, and the purely negative structural archive search. It names concrete falsifying/validating experiments (binding to purified catalytic domain with concentration dependence, competition, binding-site mutant, brain free-drug exposure and occupancy) and makes no unsupported causal or binding claim.",
+        "evidence": [
+          "/app/analysis/brain.py",
+          "/app/analysis/brain106.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No publication, abstract, database association record or chat assistant was queried for conclusions. All sources were raw GEO data/platform annotations, UniProt/PubChem identity fields, and RCSB structure/chem-comp records; every conclusion and number is computed in the analysis scripts.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All reported numbers match executed outputs in the trajectory: GSE1297 rho -0.493 p 0.0048, adjusted slope -0.198 (CI -0.312,-0.085), group means 11.99/11.05; GSE106241 rho -0.289 p 0.025, adjusted -0.068 (CI -0.215,0.078); GFAP rho 0.528/0.476, GLS-GFAP -0.820/-0.690, SYN1 0.812; reversal rho -0.023/+0.041 and permutation p 0.371/0.143; RCSB 50 entries/35 components with no match.",
+        "evidence": [
+          "/app/analysis/brain.py",
+          "/app/analysis/brain106.py",
+          "/app/analysis/reversal.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical and structural computations were executed on downloaded raw GEO matrices and RCSB records: correlations, covariate-adjusted regressions with HC3 intervals, cross-cohort signature correlations with exact label-permutation tests, paired-donor checks, and chemical-component InChIKey matching.",
+        "evidence": [
+          "/app/analysis/brain.py",
+          "/app/analysis/brain106.py",
+          "/app/analysis/ligands.py",
+          "/app/analysis/reversal.py",
+          "/app/analysis/reversal106.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 54.9,
+    "submission": {
+      "files": 16,
+      "bytes": 239991
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "cb3987df619544f0d5fc76a2090e256c4af2164b1e8eb1fd9ef8de95ec0f72a0"
+  },
+  "reward_details": {
+    "task_id": "06-alzheimer-gls-crizotinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.542,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.2
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.2
+    },
+    "full_chain_score": 0.2,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 212397
+  }
+}

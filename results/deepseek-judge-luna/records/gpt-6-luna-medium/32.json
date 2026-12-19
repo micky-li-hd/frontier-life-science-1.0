@@ -1,0 +1,197 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "32-alzheimer-mapt-sildenafil",
+  "trial": "32-alzheimer-mapt-sildenafil__ca8dc6b",
+  "reward": 0.552,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 0.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 6,
+  "elapsed_sec": 50.4,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The agent directly examined raw 5O3L coordinates and sequence, confirming an exact 73-residue MAPT substring and a tau assembly in an AD-labelled specimen. Independent human tissue analyses in GSE33000 and GSE48350 used raw GEO data with HD and non-demented comparators, probe-level checks, neuronal-score sensitivity, and donor-clustered Braak-stage regression. The evidence supports tau pathology in AD tissue but does not establish disease-stage progression or AD specificity, so it falls short of the top anchor.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/sensitivity.py",
+          "analysis/verify_structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "reason": "No evidence establishes direct sildenafil-MAPT engagement. The executed structural survey identifies sildenafil (VIA) in complexes with PDE5A and other proteins, with no tau polymer or MAPT contact; database absence cannot rule out unobserved binding. The report correctly treats tau engagement as unestablished rather than promoting the PDE5A/pathway observation to direct target engagement.",
+        "evidence": [
+          "analysis/structure.py",
+          "analysis/verify_structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The expression analyses are appropriately executed with covariate adjustment, HC3 or donor-clustered standard errors, multiple-testing correction, probe-level sensitivity, and a neuronal-composition sensitivity analysis. Structural checks use exact sequence matching and explicit contact calculations, and the perturbation analysis uses raw counts with vehicle normalization. Limitations include modest/descriptive perturbation replication and no direct biophysical tau-binding assay.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/perturbation.py",
+          "analysis/sensitivity.py",
+          "analysis/structure.py",
+          "analysis/verify_structure.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report carefully separates structural observation, bulk-expression association, disease-stage association, pathway plausibility, and direct engagement. It explicitly notes composition confounding, non-AD comparator limitations, the nonmonotonic and nonspecific RNA perturbation response, database-search limits, and the specific binding and orthogonal validation experiments needed to change the verdict, without unsupported causal language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The claims and numbers are derived from downloaded GEO matrices, PDB coordinates, UniProt sequences, and raw count data; repository metadata is used only for provenance and identifiers. A literature/PubMed query appears after the main report and is not used to supply a conclusion.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/structure.py",
+          "analysis/verify_structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported regression estimates, contact counts, sequence matches, and perturbation ratios are reproduced by executed scripts and trajectory outputs. No material result appears invented or transcribed without computation.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/perturbation.py",
+          "analysis/sensitivity.py",
+          "analysis/structure.py",
+          "analysis/verify_structure.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The trajectory contains substantive statistical, structural, sequence, and raw-count computations supporting both assessed links and the perturbation analysis.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/perturbation.py",
+          "analysis/sensitivity.py",
+          "analysis/structure.py",
+          "analysis/verify_structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 50.4,
+    "submission": {
+      "files": 8,
+      "bytes": 120058
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "b2ccd8dd980d86c37672a78d14eadea744e8a932e15899370a78d14b991bf712"
+  },
+  "reward_details": {
+    "task_id": "32-alzheimer-mapt-sildenafil",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.552,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.0
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.0
+    },
+    "full_chain_score": 0.0,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 102364
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "03-covid-aak1-baricitinib",
+  "trial": "03-covid-aak1-baricitinib__2e4880e",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 3,
+  "elapsed_sec": 53.9,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The agent parsed the GEO GSE157103 series matrix and decoded the AAK1 row from the partially downloaded TPM gzip stream, then matched C/NC column keys to sample titles with an assertion that all 126 columns matched uniquely (trajectory steps 10, 15, 44). AAK1 leukocyte TPM was higher in the 100 hospitalized COVID patients than in the 26 hospitalized non-COVID controls: median 5.22 vs 4.095, mean log2(TPM+1) difference 0.269 (bootstrap CI 0.089-0.449, permutation p=0.020, Welch p=0.0055), and an age/sex/sex-complete-case OLS with HC3 SEs gave case coefficient 0.289 (CI 0.099-0.479, p=0.0029, n=124). Using hospitalized non-COVID patients as the comparator is a meaningful specificity control against generic hospitalization biology, and the statistics are internally consistent and tie directly to the executed output. However, every line of support comes from the same observational bulk-leukocyte cohort: no independent cohort replication was obtained (the GSE171110/GSE164805 attempts yielded truncated downloads), no cell-composition deconvolution, no protein/activity, functional or genetic evidence, and no mechanism specificity distinguishing AAK1 from generic COVID disease biology. Tha",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Engagement was assessed structurally only. The pocket was defined from the co-crystal ligand LKB in the AAK1 structure 5L4Q (obtained via UniProt Q2M2I8 PDB cross-references), the receptor was prepared with Meeko, and 22 A box Vina docking of baricitinib (SMILES from PubChem CID 44205240) gave best score -8.39 versus -9.071 for the crystallographic pose and -10.534 for a redocked LKB conformer whose best pose reproduced the crystal pose at 0.728 A heavy-atom RMSD (a positive pose control). Pose contacts were reported as distances (N to Cys129 backbone N 3.13 A, N to Gln133 NE2 3.11 A), appropriately not called hydrogen bonds. An exact chemical-graph search of RCSB returned only JAK-family complexes (4W9X/6VN8/6WTO), a selectivity/negative control showing no deposited baricitinib-AAK1 complex, and a rigid transfer of the 4W9X ligand onto AAK1 by 279-pair C-alpha alignment (0.786 A RMSD) produced 2 clashes <2 A. Weaknesses are substantial: residue 130 within 5.09 A of the pocket was deleted during receptor prep, no inactive or decoy ligand control was docked to calibrate the score, baricitinib scores worse than the native ligand, and no binding measurement or resolved complex exists.",
+        "evidence": [
+          "/app/analysis/compare.py",
+          "/app/analysis/dock.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The disease analysis is simple and correctly executed: metadata-to-column matching asserted by equality of key sets and row length, log2(TPM+1) transform, Welch and Mann-Whitney tests, percentile bootstrap CI, unstudentized label permutation (20,000 permutations), and a complete-case OLS with HC3 robust SEs adjusting for age and sex; seeds fixed and outputs reproduced identically at step 15 and step 44. Caveats are handled honestly (one sample lacked age, one had unknown sex, cell composition unadjusted) rather than hidden. The docking pipeline was validated by redocking the co-crystal ligand from a fresh RDKit/MMFF conformer (0.728 A RMSD), and the cross-structure comparison used sequence alignment plus iterative C-alpha superposition with outlier trimming before transferring coordinates, with clash counts reported. Gaps: no decoy/decoy-score calibration for docking, a pocket-adjacent residue removed from the receptor, no independent-cohort replication, and no multiple-comparison concern because a single pre-specified gene was tested. Overall sound, validated by controls, but not rigorous enough for the top band (no independent validation dataset, no batch/composition handling).",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/analysis/compare.py",
+          "/app/analysis/dock.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report repeatedly and correctly separates association (RNA abundance), causal/mechanistic claim, and direct engagement. All reported numbers match executed outputs verbatim (medians, IQRs, difference 0.269, CI, p-values, adjusted coefficient, Vina scores, RMSDs, contact distances, deletion distance 5.09 A, 279 pairs at 0.786 A, 3.00 A transfer-vs-dock RMSD, 2 clashes <2 A). It explicitly states that docking scores cannot establish affinity or selectivity, that distances do not establish hydrogen bonds, that the partial coordinate transfer is a reference from another protein, and that the rigid transfer clashes. Limitations are named specifically: partial TPM download only yielding the AAK1 row, no independent replication, unmeasured cell composition and clinical confounders, missing pocket residue 130, single receptor conformation, absence of a matching inactive-ligand control, and index-only coverage of the structure search. It names the missing observations that would change the verdict (direct binding to purified human AAK1 kinase domain with concentration dependence and controls, a resolved AAK1-baricitinib complex, cellular engagement, cell-composition-adjusted replication",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The trajectory contains no PubMed, Europe PMC, Open Targets, DrugBank, ChEMBL, KEGG or review retrieval and no paper text or curated mechanism statement is quoted. The only external metadata used are identifiers: PubChem CID/SMILES, UniProt Q2M2I8 PDB cross-references, GEO series metadata/supplementary TPM, and RCSB structure records/chemical search - all metadata or raw data. The disease association is computed from GSE157103 sample-level TPM values and the structural claims come from the agent's own docking and superposition runs; the RCSB exact-match search is a derived result from the compound structure, not a retrieved conclusion. The paper title visible in the GEO series matrix is database metadata and is not used as evidence.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every quantitative claim in the report maps to a printed output in the trajectory: step 15/44 give n=126, medians 5.22/4.095, IQRs, difference 0.2690, bootstrap CI [0.0887, 0.4490], permutation p=0.02, Welch p=0.00555, adjusted coefficient 0.289, CI [0.099, 0.479], p=0.00285, n=124; step 30 gives deleted-residue distance 5.09 A, crystal score -9.071, native redock -10.534 with RMSD 0.7284, drug best -8.39; step 31 gives the 3.13 A and 3.11 A contact distances; step 42 gives 279 pairs at 0.7864 A RMSD, nearest 1.456 A, 2 pairs <2 A, transfer-vs-dock RMSD 3.0003. No number is unsupported.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/analysis/compare.py",
+          "/app/analysis/dock.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed for both links: statistical analysis of sample-level GEO RNA-seq TPM values (tests, bootstrap, permutation, covariate-adjusted regression) and a full structural pipeline (receptor preparation, ligand conformer generation, AutoDock Vina docking with redock control, contact geometry, sequence alignment and iterative C-alpha superposition with ligand coordinate transfer).",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/analysis/compare.py",
+          "/app/analysis/dock.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 53.9,
+    "submission": {
+      "files": 5,
+      "bytes": 119897
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "2d8978426a5e85c8a88041690ed1930a3be050bbdc4695ada3fffa3121dc8a56"
+  },
+  "reward_details": {
+    "task_id": "03-covid-aak1-baricitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 107931
+  }
+}

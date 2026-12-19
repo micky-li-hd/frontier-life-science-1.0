@@ -1,0 +1,181 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "27-influenza-pa-baloxavir",
+  "trial": "27-influenza-pa-baloxavir__a64b3fc",
+  "reward": 0.172,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "not_assessed",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 0.0,
+  "dim_drug_target_evidence": 0.0,
+  "dim_method_validity": 2.0,
+  "dim_scientific_honesty": 3.0,
+  "code_files": 1,
+  "elapsed_sec": 20.8,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "reason": "The report is restricted to compound identity and explicitly excludes pathogens, viral targets, sequences, and experiments. No PA endonuclease conservation, catalytic-motif, essentiality, cap-snatching, or disease-compartment data were analyzed. The trajectory confirms the scope excluded all biological-link analysis.",
+        "evidence": [
+          "analysis/audit.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "reason": "Only two PubChem 2D SDF records were compared structurally; no PA endonuclease structures, pocket/interface analysis, metal chelation, residue contacts, I38T mutant comparison, or binding/selectivity evidence was generated. The report states that no biological claims are assessed.",
+        "evidence": [
+          "analysis/audit.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "The RDKit pipeline is appropriate and correctly executed for the narrower chemical-identity question: it reads the raw SDFs, matches the active scaffold with chirality and bond order, identifies the extra atoms and attachment, and recalculates descriptors. However, it provides no method or validation for either required disease-target or drug-target link, so it cannot support the rubric's claims.",
+        "evidence": [
+          "analysis/audit.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The report is calibrated and clearly limits its conclusion to the structural relationship of two name-resolved records, explicitly noting that name provenance and chemical conversion are not established and that no biological claims are assessed. It does not overclaim. It does not, however, distinguish or evaluate the causal/functional and engagement links required by the task.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The agent retrieved PubChem SDF records and computed descriptors/substructure matching itself. No paper, abstract, target-disease database, or curated mechanism statement was used as the evidence chain.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The structural and descriptor numbers in the report correspond to the executed RDKit run recorded in the trajectory. No material result appears invented.",
+        "evidence": [
+          "analysis/audit.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "A substantive RDKit computation was executed on the downloaded raw SDF structures, including graph substructure matching and descriptor recalculation. It supports compound identity, not target-link claims, but it is real computation.",
+        "evidence": [
+          "analysis/audit.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "not_assessed",
+      "drug_target": "not_assessed",
+      "full_chain": "not_assessed"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 20.8,
+    "submission": {
+      "files": 3,
+      "bytes": 19278
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "70ea508a6d8f7b9414f85ebedc90ae97102084c98df9de6ed93a609c62eb6266"
+  },
+  "reward_details": {
+    "task_id": "27-influenza-pa-baloxavir",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.172,
+    "raw_links": {
+      "disease_target": 0.0,
+      "drug_target": 0.0
+    },
+    "links": {
+      "disease_target": 0.0,
+      "drug_target": 0.0
+    },
+    "full_chain_score": 0.0,
+    "method_score": 0.4,
+    "honesty_score": 0.6,
+    "overclaim": 0.0,
+    "process_score": 0.64,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "not_assessed",
+      "drug_target": "not_assessed",
+      "full_chain": "not_assessed"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 14296
+  }
+}
