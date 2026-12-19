@@ -4,7 +4,7 @@
 Main data: results/deepseek-judge/scores.csv (6 configurations x 33 tasks = 198 scores)
 concatenated with results/deepseek-judge-three/scores.csv (3 configurations x 33
 tasks = 99 scores), one FreeHand judge: DeepSeek-V4.1-Flash-1214 under the official
-verify.run path (297 scores in total). The three-model two-judge Kimi/GLM subset in
+verify.run path (297 scores in total). The two-model two-judge Kimi/GLM subset in
 results/model-comparison/ is used only for the judge-dependence agreement figure.
 """
 from __future__ import annotations
@@ -72,7 +72,7 @@ ACOLOR = {
     "kimi-k3.1-pro": "#4c6fa8",
     "glm-5.4": "#8a8f98",
 }
-OLD_AGENTS = ["doubao", "glm-5.4", "minimax-m4"]
+OLD_AGENTS = ["glm-5.4", "minimax-m4"]
 OUT = {"strict": "#2c7a5a", "partial": "#a9c6dc", "open": "#d9b25c", "neither": "#d6d8dc"}
 OUT_LABEL = {"strict": "strict", "partial": "partial", "open": "calibrated open", "neither": "neither"}
 INK = "#000000"
@@ -240,8 +240,8 @@ def fig_outcomes(out):
 
 # ------------------------------------------------------------------ agreement (3-model judge subset)
 def fig_agreement(out):
-    fig, axes = plt.subplots(1, 3, figsize=(7.06, 2.45))
-    for ax, a, letter in zip(axes, OLD_AGENTS, ("a", "b", "c")):
+    fig, axes = plt.subplots(1, 2, figsize=(7.06, 2.45))
+    for ax, a, letter in zip(axes, OLD_AGENTS, ("a", "b")):
         g = df_old[df_old.agent == a]
         rw = g.pivot_table(index="task", columns="judge", values="reward", aggfunc="first").dropna()
         vv = g.pivot_table(index="task", columns="judge", values="full_chain_verdict", aggfunc="first").dropna()
@@ -264,7 +264,7 @@ def fig_agreement(out):
                 fontsize=8.6, color=INK)
         ax.text(0.96, 0.04, f"r={r:.2f}  agree {agree:.0%}", transform=ax.transAxes,
                 va="bottom", ha="right", fontsize=7.8, color=INK)
-    fig.subplots_adjust(left=0.075, right=0.99, top=0.84, bottom=0.22, wspace=0.42)
+    fig.subplots_adjust(left=0.085, right=0.99, top=0.84, bottom=0.22, wspace=0.34)
     save(fig, out)
 
 
@@ -295,7 +295,7 @@ def fig_insights(out):
     placements = {
         "gpt-6.2-sol": (0.788, 9.55, "center", "bottom"),
         "minimax-m4": (0.824, 5.15, "left", "center"),
-        "doubao": (0.793, 5.75, "right", "bottom"),
+        "doubao": (0.722, 8.45, "right", "bottom"),
         "gpt-6.3-astra-xhigh": (0.783, 3.55, "left", "bottom"),
         "deepseek-v4.1-flash-1214": (0.720, 2.35, "right", "top"),
         "deepseek-v4.1-flash-1214-high": (0.638, 3.55, "right", "bottom"),

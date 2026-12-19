@@ -24,10 +24,11 @@ Dimension means (disease-target / drug-target / method / honesty):
 
 Notes:
 - `strict` = `positive_success` and `full_chain_verdict == "supported"`.
+- The sibling six-configuration table in `results/deepseek-judge/` contributes 29 strict closures of its 198 scores (including the doubao-seed-evolving replacement rerun); together the two tables total 34 strict closures of 297 scores.
 - All 5 answer-lookup gates for DeepSeek-V4.1-Flash-1214-high and all 3 for Kimi-K3.1-Pro are
   judge policy decisions about using PubChem BioAssay / FDA review tables / compiled activity
   records as key drug-target numbers; no fabricated-results or no-real-computation gates fired.
 - Kimi-K3.1-Pro was also scored by Kimi-K3.1-Pro and GLM-5.3 in
-  `results/kimi-k3.1-pro/` (outside the six-model leaderboard); judge dependence is visible on
+  `results/kimi-k3.1-pro/` (outside the unified nine-configuration leaderboard); judge dependence is visible on
   the answer-lookup gates (DeepSeek judge gates 02/03/28 vs Kimi judge only 28).
 - Raw per-trial judged records are under `records/<run>/<task>.json`.

@@ -51,7 +51,7 @@ Zequn Xie$^{6}$ \quad Ziqi Liu$^{7}$\\[0.35em]
 \begin{@twocolumnfalse}
 \maketitle
 \begin{abstract}
-We present \bench, a 33-task benchmark in which an agent rebuilds a disease-target and a target-drug evidence chain from public raw data and executable analysis. Each task gives a disease, a candidate target and a drug, but no expected verdict. A link-wise \reward{} contract scores the evidence that the agent actually submits and separates strict full-chain closure, two-link partial success, calibrated open uncertainty and refutation. We evaluate nine frontier agent configurations over 297 rollouts, each scored once by a DeepSeek-V4.1-Flash-1214 \freehand{} judge. Strict closure is rare (31 of 297 scores). Method validity and scientific honesty saturate (3.95 and 4.88 of 5), while the two evidence links average 3.47 and 3.56. The strict and mean endpoints disagree: gpt-6.2-sol has the most strict closures (9 of 33) and MiniMax-M4 the highest mean \reward{} (0.819). Task identity explains 15.9\% of \reward{} variance and configuration 15.6\%, and hard gates shape the bottom of the table. A three-model two-judge subset preserves the top-three order, although the primary judge shares a base model with two evaluated configurations. Benchmark reports should pair strict and partial endpoints, dimension scores, gate-adjusted means and judge identity.
+We present \bench, a 33-task benchmark in which an agent rebuilds a disease-target and a target-drug evidence chain from public raw data and executable analysis. Each task gives a disease, a candidate target and a drug, but no expected verdict. A link-wise \reward{} contract scores the evidence that the agent actually submits and separates strict full-chain closure, two-link partial success, calibrated open uncertainty and refutation. We evaluate nine frontier agent configurations over 297 rollouts, each scored by a DeepSeek-V4.1-Flash-1214 \freehand{} judge. Strict closure is rare (34 of 297 scores). Method validity and scientific honesty saturate (3.96 and 4.91 of 5), while the two evidence links average 3.42 and 3.50. The strict and mean endpoints disagree: gpt-6.2-sol has the most strict closures (9 of 33) and MiniMax-M4 the highest mean \reward{} (0.819). Task identity explains 16.3\% of \reward{} variance and configuration 14.4\%, and hard gates shape the bottom of the table. A two-model two-judge subset preserves the model order, although the primary judge shares a base model with two evaluated configurations. Benchmark reports should pair strict and partial endpoints, dimension scores, gate-adjusted means and judge identity.
 \end{abstract}
 \vspace{0.8em}
 \end{@twocolumnfalse}
@@ -65,7 +65,7 @@ Our question is whether an agent can decide how far a biomedical claim goes when
 
 We introduce \bench, a 33-task benchmark that asks an agent to rebuild both links from public raw data. The benchmark stores no expected verdict and awards no points for guessing one. It scores each link on the evidence submitted, requires a method floor and executable deliverables, and separates strict full-chain closure, partial success, calibrated open uncertainty and refutation. Deterministic gates check delivery and source policy; a \freehand{} agent judge opens the submitted tree and applies a link-wise \reward{} contract.
 
-We evaluate nine agent configurations on 33 tasks (297 rollouts), scoring each with DeepSeek-V4.1-Flash-1214 as judge. Strict closure is rare (31 of 297), method and honesty saturate while evidence links lag, and the strict and mean endpoints disagree. Task identity explains more variance than configuration, hard gates shape the bottom, and models separate on ambiguous tasks. A three-model two-judge subset preserves the top-three order but leaves self-judging open.
+We evaluate nine agent configurations on 33 tasks (297 rollouts), scoring each with DeepSeek-V4.1-Flash-1214 as judge. Strict closure is rare (34 of 297), method and honesty saturate while evidence links lag, and the strict and mean endpoints disagree. Task identity explains more variance than configuration, hard gates shape the bottom, and models separate on ambiguous tasks. A two-model two-judge subset preserves the model order but leaves self-judging open.
 
 \newpage
 Our contributions are:
@@ -73,7 +73,7 @@ Our contributions are:
 \item a 33-task benchmark in which each task is a disease-target-drug triplet rebuilt from raw public data, with a fixed report and code deliverable;
 \item \reward{}, a link-wise scoring contract that separates strict closure, partial success, calibrated uncertainty and refutation;
 \item a \freehand{} agent judge that opens the submitted tree in place inside a sealed-egress verifier, alongside deterministic delivery and source-policy gates;
-\item a nine-configuration evaluation over 297 rollouts, a three-model two-judge subset that bounds judge dependence, and released rollouts, verdicts and offline checkers.
+\item a nine-configuration evaluation over 297 rollouts, a two-model two-judge subset that bounds judge dependence, and released rollouts, verdicts and offline checkers.
 \end{itemize}
 
 \section{The Benchmark}
@@ -95,10 +95,10 @@ Task & Disease; target; drug & Illustrates \\
 06 & Alzheimer's disease; GLS; crizotinib & docking is not engagement \\
 13 & CML; BCR-ABL1; imatinib & dependence vs selectivity \\
 19 & allergic rhinitis; HRH1; chlorphenamine & lowest mean \reward{} \\
-28 & HAE; KLKB1; lanadelumab & judge gate disagreement \\
+26 & heart failure (HFrEF); SGLT2; dapagliflozin & judge gate disagreement \\
 \bottomrule
 \end{tabular}
-\caption{Five representative tasks and the failure mode each exposes. Each task fixes the disease, target and drug; evidence levels and verdicts are assigned by the judge from the submitted analysis. Task 19 has the lowest mean \reward{} across the nine configurations, and task 28 is the largest judge disagreement on the answer-lookup gate between Kimi-K3.1-Pro and GLM-5.3 on the three-model subset.}
+\caption{Five representative tasks and the failure mode each exposes. Each task fixes the disease, target and drug; evidence levels and verdicts are assigned by the judge from the submitted analysis. Task 19 has the lowest mean \reward{} across the nine configurations, and task 26 is the largest judge disagreement on the answer-lookup gate between Kimi-K3.1-Pro and GLM-5.3 on the two-model subset.}
 \label{tab:examples}
 \end{table}
 
@@ -153,19 +153,19 @@ Integer scores from 0 to 5, booleans for hard gates and the three verdicts are v
 
 We evaluate nine Codex command-line interface (CLI) agent configurations on all 33 tasks: doubao-seed-evolving, GLM-5.4, MiniMax-M4, DeepSeek-V4.1-Flash-1214, DeepSeek-V4.1-Flash-1214-high, gpt-6.2-sol, gpt-6.3-astra-xhigh (the gpt-6.3-astra base model at xhigh reasoning effort), Grok-4.7-high and Kimi-K3.1-Pro. Each configuration runs one rollout per task, giving 297 rollouts. All are released under \code{rollouts/} with an index.
 
-All nine configurations run through Codex CLI 0.174.0 with hosted web search disabled, one rollout per task, and containers with 2 processor cores, 6 GB memory, 20 GB disk and a 7,200 s base timeout. DeepSeek-V4.1-Flash-1214 and gpt-6.2-sol use medium reasoning effort, DeepSeek-V4.1-Flash-1214-high and Grok-4.7-high use high effort, and gpt-6.3-astra-xhigh uses xhigh effort. Job files and recorded metadata are released.
+All nine configurations run through Codex CLI 0.174.0 with hosted web search disabled, one rollout per task, and containers with 2 processor cores, 6 GB memory and 20 GB disk. The original eight configurations used a 7,200 s base timeout; the replacement doubao-seed-evolving run used the current 21,600 s task timeout. DeepSeek-V4.1-Flash-1214 and gpt-6.2-sol use medium reasoning effort, DeepSeek-V4.1-Flash-1214-high and Grok-4.7-high use high effort, and gpt-6.3-astra-xhigh uses xhigh effort. Job files and recorded metadata are released.
 
-The three remaining configurations use different context or adapter settings. doubao-seed-evolving uses the Ark Responses API with a 1,048,576-token context window, auto-compaction at 900,000 tokens and the Codex CLI default reasoning effort. GLM-5.4 and MiniMax-M4 use a 1,000,000-token window, auto-compaction at 900,000 tokens and medium reasoning effort. Kimi-K3.1-Pro uses a local Responses-to-Chat adapter with Harbor 0.28.0 and provider-default thinking.
+The three remaining configurations use different context or adapter settings. doubao-seed-evolving uses the Ark Responses API with a 1,048,576-token context window, auto-compaction at 900,000 tokens and the Codex CLI default reasoning effort; its 33-task rerun replaces the earlier rollout. GLM-5.4 and MiniMax-M4 use a 1,000,000-token window, auto-compaction at 900,000 tokens and medium reasoning effort. Kimi-K3.1-Pro uses a local Responses-to-Chat adapter with Harbor 0.28.0 and provider-default thinking.
 
 Several runs have protocol caveats that remain in the all-task means. GLM-5.4 times out without a report on tasks 10 and 33, and MiniMax-M4 records a rate-limit error after writing its report on task 08. gpt-6.3-astra-xhigh hits the timeout on tasks 13 and 15 (without a report on task 13) and has no report on task 20. Grok-4.7-high completes 32 reports (task 23 exits without one) and records no separate code directory on ten tasks because its analysis runs as inline heredocs. DeepSeek-V4.1-Flash-1214-high completes all 33 reports without a timeout.
 
-Kimi-K3.1-Pro uses 33 completed Harbor Docker runs with mixed budgets (7,200 s on 17 tasks, 9,000 s on 7 and 10,800 s on 9), data limits on tasks 03 and 10, and a modified brief on task 27. The doubao-seed-evolving rollout on task 20 has a reconstructed trajectory without separate analysis files. These caveats are documented in the released results README and remain in the reported means.
+Kimi-K3.1-Pro uses 33 completed Harbor Docker runs with mixed budgets (7,200 s on 17 tasks, 9,000 s on 7 and 10,800 s on 9), data limits on tasks 03 and 10, and a modified brief on task 27. The replacement doubao-seed-evolving run completes all 33 reports; its task 15 retry replaces a main-job timeout. These caveats are documented in the released results README and remain in the reported means.
 
-Every rollout is scored once by DeepSeek-V4.1-Flash-1214 (API model \code{deepseek-v4-1-flash-1214-261214}) through the official \freehand{} verifier path: \freehand{} 0.1.5, low reasoning effort, one sample, a 900 s timeout, the task rubric and \reward{} contract, and a read-only copy of the submitted tree. The 198 and 99 scores are produced in two batches with the same protocol and rubrics.
+Every rollout is scored by DeepSeek-V4.1-Flash-1214 (API model \code{deepseek-v4-1-flash-1214-261214}) through the official \freehand{} verifier path: \freehand{} 0.1.5, low reasoning effort, a 900 s timeout, the task rubric and \reward{} contract, and a read-only copy of the submitted tree. The original eight configurations use one sample; the replacement doubao-seed-evolving run uses one sample on 23 tasks and three samples on tasks 15 and 25--33, and task 15 includes the evidence-grounding multiplier (0.9773). The 198 and 99 scores are produced in two batches with the same protocol and rubrics.
 
 Because the judge equals the DeepSeek-V4.1-Flash-1214 agent entry, that row is self-judged and is flagged as such. Every configuration covers the same 33 tasks, so all means use the same denominators and include timeouts, missing reports and collection failures.
 
-On the 99 rollouts of three earlier models (doubao-seed-evolving, GLM-5.4 and MiniMax-M4), the same rollouts are also scored once by two independent judges, Kimi-K3.1-Pro and GLM-5.3. These runs use \freehand{} 0.1.5, low reasoning effort, one sample, temperature 0, a 2,400 s timeout, an 18-turn limit and a read-only artifact viewer that executes no submitted code. Both judges see the same trajectory variant for each rollout. These extra scores quantify judge dependence; the unified table uses the DeepSeek judge.
+On the 66 rollouts of two earlier models (GLM-5.4 and MiniMax-M4), the same rollouts are also scored once by two independent judges, Kimi-K3.1-Pro and GLM-5.3. These runs use \freehand{} 0.1.5, low reasoning effort, one sample, temperature 0, a 2,400 s timeout, an 18-turn limit and a read-only artifact viewer that executes no submitted code. Both judges see the same trajectory variant for each rollout. These extra scores quantify judge dependence; the unified table uses the DeepSeek judge.
 
 \section{What the Scores Show}
 \label{sec:results}
@@ -173,7 +173,7 @@ On the 99 rollouts of three earlier models (doubao-seed-evolving, GLM-5.4 and Mi
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{assets/figure-insights.pdf}
-\caption{Four views of the 297 unified scores. (a) Mean scores for the four rubric dimensions: method and honesty sit near the top of the 0 to 5 scale while both evidence links lag; 269 of 297 honesty scores are 5. (b) Mean \reward{} against strict full-chain closures for the nine configurations: gpt-6.2-sol has the most strict closures while its mean is third-highest. (c) \reward{} gain after excluding hard-gated runs: DeepSeek-V4.1-Flash-1214-high gains 0.115, GLM-5.4 0.075 and Kimi-K3.1-Pro 0.067. (d) Mean \reward{} on established tasks 01--24 against exploratory tasks 25--33.}
+\caption{Four views of the 297 unified scores. (a) Mean scores for the four rubric dimensions: method and honesty sit near the top of the 0 to 5 scale while both evidence links lag; 277 of 297 honesty scores are 5. (b) Mean \reward{} against strict full-chain closures for the nine configurations: gpt-6.2-sol has the most strict closures while its mean is second-highest. (c) \reward{} gain after excluding hard-gated runs: DeepSeek-V4.1-Flash-1214-high gains 0.115, GLM-5.4 0.075 and Kimi-K3.1-Pro 0.067. (d) Mean \reward{} on established tasks 01--24 against exploratory tasks 25--33.}
 \label{fig:insights}
 \end{figure*}
 
@@ -181,7 +181,7 @@ On the 99 rollouts of three earlier models (doubao-seed-evolving, GLM-5.4 and Mi
 
 \subsection{Nine Configurations}
 
-Table~\ref{tab:results} and Figure~\ref{fig:leaderboard} give the unified comparison on all 33 tasks. Ranking by strict full-chain closure with mean \reward{} as tie-breaker gives gpt-6.2-sol first (9/33 strict; mean 0.788), MiniMax-M4 second (5; 0.819), doubao-seed-evolving third (5; 0.798), gpt-6.3-astra-xhigh fourth (3; 0.778), DeepSeek-V4.1-Flash-1214 fifth (3; 0.726), DeepSeek-V4.1-Flash-1214-high sixth (3; 0.645), Grok-4.7-high seventh (1; 0.761), Kimi-K3.1-Pro eighth (1; 0.675) and GLM-5.4 ninth (1; 0.547).
+Table~\ref{tab:results} and Figure~\ref{fig:leaderboard} give the unified comparison on all 33 tasks. Ranking by strict full-chain closure with mean \reward{} as tie-breaker gives gpt-6.2-sol first (9/33 strict; mean 0.788), doubao-seed-evolving second (8; 0.727), MiniMax-M4 third (5; 0.819), gpt-6.3-astra-xhigh fourth (3; 0.778), DeepSeek-V4.1-Flash-1214 fifth (3; 0.726), DeepSeek-V4.1-Flash-1214-high sixth (3; 0.645), Grok-4.7-high seventh (1; 0.761), Kimi-K3.1-Pro eighth (1; 0.675) and GLM-5.4 ninth (1; 0.547).
 
 \begin{table}[t]
 \centering
@@ -192,8 +192,8 @@ Table~\ref{tab:results} and Figure~\ref{fig:leaderboard} give the unified compar
 \# & Model & Mean & Strict & Partial & Open & Neither \\
 \midrule
 1 & gpt-6.2-sol & 0.788 & \textbf{9} & 18 & 4 & 2 \\
-2 & MiniMax-M4 & \textbf{0.819} & 5 & 25 & 3 & 0 \\
-3 & doubao-seed-evolving & 0.798 & 5 & 26 & 0 & 2 \\
+2 & doubao-seed-evolving & 0.727 & 8 & 11 & 8 & 6 \\
+3 & MiniMax-M4 & \textbf{0.819} & 5 & 25 & 3 & 0 \\
 4 & gpt-6.3-astra-xhigh & 0.778 & 3 & 19 & 6 & 5 \\
 5 & DeepSeek-V4.1-Flash-1214 & 0.726 & 3 & 20 & 2 & 8 \\
 6 & DeepSeek-V4.1-Flash-1214-high & 0.645 & 3 & 17 & 5 & 8 \\
@@ -206,28 +206,28 @@ Table~\ref{tab:results} and Figure~\ref{fig:leaderboard} give the unified compar
 \label{tab:results}
 \end{table}
 
-The strict and mean endpoints disagree. gpt-6.2-sol leads on strict closures but ranks third by mean, whereas MiniMax-M4 has the highest mean with 5 strict closures; the top five means span 0.058. Because a weighted sum cannot express whether a chain ends in a supported result or an honest inconclusive report, both endpoints are needed.
+The strict and mean endpoints disagree. gpt-6.2-sol leads on strict closures but ranks second by mean, whereas MiniMax-M4 has the highest mean with 5 strict closures; the top five means span 0.092. Because a weighted sum cannot express whether a chain ends in a supported result or an honest inconclusive report, both endpoints are needed.
 
 Hard gates fire on fifteen of 297 rollouts. Answer lookup fires on gpt-6.2-sol task 08, DeepSeek-V4.1-Flash-1214 task 19, gpt-6.3-astra-xhigh task 23, Kimi-K3.1-Pro tasks 02, 03 and 28, and DeepSeek-V4.1-Flash-1214-high tasks 02, 03, 04, 16 and 19. No real computation fires on GLM-5.4 tasks 20, 26, 30 and 31; fabricated results never fire.
 
 \subsection{Outcome Mixture}
 
-Across the 297 scores, 178 are two-link partial successes, 31 strict closures, 30 calibrated open and 58 neither (Table~\ref{tab:results}). MiniMax-M4 (25 partial) and doubao-seed-evolving (26 partial) convert almost all successful chains to partial rather than strict closure. gpt-6.2-sol has the largest strict share (9) with 18 partial, 4 open and 2 neither. gpt-6.3-astra-xhigh has the most calibrated-open outcomes (6), while Grok-4.7-high and GLM-5.4 share the most neither outcomes (13); Kimi-K3.1-Pro and DeepSeek-V4.1-Flash-1214-high add 5 open each.
+Across the 297 scores, 163 are two-link partial successes, 34 strict closures, 38 calibrated open and 62 neither (Table~\ref{tab:results}). MiniMax-M4 (25 partial) converts almost all successful chains to partial rather than strict closure. gpt-6.2-sol has the largest strict share (9) with 18 partial, 4 open and 2 neither; doubao-seed-evolving contributes 8 strict, 11 partial, 8 open and 6 neither, and its nine supported verdicts include task 30, which misses positive success because neither link reaches 0.8. gpt-6.3-astra-xhigh has the most calibrated-open outcomes (6), while Grok-4.7-high and GLM-5.4 share the most neither outcomes (13); Kimi-K3.1-Pro and DeepSeek-V4.1-Flash-1214-high add 5 open each.
 
 \subsection{Judge Dependence}
 
-The unified table uses one judge, so we measure judge dependence on the 99 rollouts of the three earlier models with two additional judges, Kimi-K3.1-Pro and GLM-5.3 (Figure~\ref{fig:agreement}). They assign the same full-chain verdict on 84 of 99 rollouts (84.8\%): 27/33 for doubao-seed-evolving, 29/33 for GLM-5.4 and 28/33 for MiniMax-M4. Label agreement does not imply reward agreement: Pearson correlations are 0.32, 0.97 and 0.28, with mean absolute differences of 0.080 to 0.115.
+The unified table uses one judge, so we measure judge dependence on the 66 rollouts of two earlier models (GLM-5.4 and MiniMax-M4) with two additional judges, Kimi-K3.1-Pro and GLM-5.3 (Figure~\ref{fig:agreement}). They assign the same full-chain verdict on 57 of 66 rollouts (86.4\%): 29/33 for GLM-5.4 and 28/33 for MiniMax-M4. Label agreement does not imply reward agreement: Pearson correlations are 0.97 and 0.28, with mean absolute differences of 0.080 and 0.081.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{assets/figure-judge-agreement.pdf}
-\caption{Judge dependence on the three-model subset: each point is one rollout scored by Kimi-K3.1-Pro (x axis) and GLM-5.3 (y axis); the dashed line is $y=x$. Each panel reports the Pearson correlation and full-chain verdict agreement for one agent; the labelled point is the largest absolute \reward{} gap for that agent.}
+\caption{Judge dependence on the two-model subset: each point is one rollout scored by Kimi-K3.1-Pro (x axis) and GLM-5.3 (y axis); the dashed line is $y=x$. Each panel reports the Pearson correlation and full-chain verdict agreement for one model; the labelled point is the largest absolute \reward{} gap for that model.}
 \label{fig:agreement}
 \end{figure*}
 
-Disagreement concentrates in hard-gate calls. Under Kimi the answer-lookup gate fires three times (doubao tasks 24 and 28, MiniMax task 26) and no-real-computation eight times; under GLM only no-real-computation fires, five times. All 13 no-real-computation gates fall on GLM-5.4, which explains its low means and high correlation. The largest gap is doubao task 28 (HAE, KLKB1, lanadelumab): Kimi triggered answer lookup and scored 0, while GLM accepted the annotations as background and awarded 1.000 with the chain inconclusive.
+Disagreement concentrates in hard-gate calls. Under Kimi the answer-lookup gate fires once (MiniMax task 26) and no-real-computation eight times; under GLM only no-real-computation fires, five times. All 13 no-real-computation gates fall on GLM-5.4, which explains its low means and high correlation. The largest gap is MiniMax-M4 task 26 (HFrEF, SGLT2, dapagliflozin): Kimi triggered answer lookup and scored 0, while GLM accepted the annotations as background and awarded 0.920 with the chain inconclusive.
 
-The DeepSeek judge scores the same three models at 0.819 (MiniMax), 0.798 (doubao) and 0.547 (GLM), preserving the top-three order of Kimi (0.815, 0.765, 0.529) and GLM (0.870, 0.869, 0.589). Task-level correlations between the DeepSeek judge and Kimi/GLM are 0.42/0.81, 0.96/0.94 and 0.17/0.66. Judge identity shifts absolute means by up to 0.071 (DeepSeek against Kimi/GLM) and 0.104 (Kimi against GLM) without changing the subset order.
+The DeepSeek judge scores the same two models at 0.819 (MiniMax) and 0.547 (GLM), preserving the order of Kimi (0.815, 0.529) and GLM (0.870, 0.589). Task-level correlations between the DeepSeek judge and Kimi/GLM are 0.17/0.66 for MiniMax-M4 and 0.96/0.94 for GLM-5.4. Judge identity shifts absolute means by up to 0.051 (DeepSeek against Kimi/GLM) and 0.060 (Kimi against GLM) without changing the subset order.
 
 On the 33 Kimi-K3.1-Pro rollouts, the DeepSeek judge gives a mean of 0.675 and fires answer lookup on tasks 02, 03 and 28, whereas the Kimi-K3.1-Pro and GLM-5.3 judges give means of 0.729 and 0.802. Kimi gates only task 28 and GLM gates none, while the two agree on 32/33 full-chain verdicts. The discrepancy is concentrated in gate-threshold policy rather than link-level evidence scores.
 
@@ -237,19 +237,19 @@ On the 33 Kimi-K3.1-Pro rollouts, the DeepSeek judge gives a mean of 0.675 and f
 Figure~\ref{fig:insights} summarizes the patterns that the aggregate leaderboard hides.
 
 \paragraph{Fluent methods, thin evidence.}
-Strict closure reaches only 31 of 297 scores (10.4\%), and at most 9/33 for one configuration. Disease-target and target-drug evidence average 3.47 and 3.56 of 5, against 3.95 for method validity and 4.88 for honesty; 269 honesty scores (90.6\%) are 5. Reward correlates 0.69 and 0.67 with the two evidence links and 0.68 with method validity, but only 0.36 with honesty. Method fluency and calibrated tone do not compensate for thin evidence, and the honesty scale needs harder anchors because most of its scores sit at the ceiling.
+Strict closure reaches only 34 of 297 scores (11.4\%), and at most 9/33 for one configuration. Disease-target and target-drug evidence average 3.42 and 3.50 of 5, against 3.96 for method validity and 4.91 for honesty; 277 honesty scores (93.3\%) are 5. Reward correlates 0.68 and 0.66 with the two evidence links and 0.66 with method validity, but only 0.38 with honesty. Method fluency and calibrated tone do not compensate for thin evidence, and the honesty scale needs harder anchors because most of its scores sit at the ceiling.
 
 \paragraph{The weaker link is disease-target.}
-When the two links receive different levels, disease-target is lower in 101 scores and target-drug is lower in 63 (133 ties). Seven of nine configurations average higher target-drug than disease-target evidence; GLM-5.4 shows the widest gap (2.55 against 2.33), and only Grok-4.7-high reverses the pattern (3.61 against 3.67). In the two-judge subset, GLM-5.3 exceeds Kimi mainly in method (+0.58) and disease-target (+0.34), not target-drug (+0.09), so this link is also more judgment-heavy.
+When the two links receive different levels, disease-target is lower in 104 scores and target-drug is lower in 66 (127 ties). Seven of nine configurations average higher target-drug than disease-target evidence; GLM-5.4 shows the widest gap (2.55 against 2.33), and only Grok-4.7-high reverses the pattern (3.61 against 3.67). In the two-judge subset, GLM-5.3 exceeds Kimi mainly in method (+0.56) and disease-target (+0.28), not target-drug (+0.07), so this link is also more judgment-heavy.
 
 \paragraph{Task identity and gates.}
-A linear decomposition attributes 15.9\% of \reward{} variance to task identity and 15.6\% to configuration; the additive model explains 31.5\%. Fifteen runs trigger a hard gate, and excluding gated runs lifts DeepSeek-V4.1-Flash-1214-high from 0.645 to 0.760, GLM-5.4 from 0.547 to 0.622 and Kimi-K3.1-Pro from 0.675 to 0.742, while MiniMax-M4 remains highest. Compliance failures and evidence reasoning therefore need separate reporting.
+A linear decomposition attributes 16.3\% of \reward{} variance to task identity and 14.4\% to configuration; the additive model explains 30.7\%. Fifteen runs trigger a hard gate, and excluding gated runs lifts DeepSeek-V4.1-Flash-1214-high from 0.645 to 0.760, GLM-5.4 from 0.547 to 0.622 and Kimi-K3.1-Pro from 0.675 to 0.742, while MiniMax-M4 remains highest. Compliance failures and evidence reasoning therefore need separate reporting.
 
 \paragraph{Strict and mean endpoints diverge.}
-The strict endpoint ranks gpt-6.2-sol first (9/33) while its mean (0.788) is third; MiniMax-M4 has the highest mean (0.819) with 5 strict closures (Figure~\ref{fig:insights}b). A single mean hides which endpoint a user cares about, so reports should pair strict and partial outcomes and give dimension-level scores.
+The strict endpoint ranks gpt-6.2-sol first (9/33) while its mean (0.788) is second; MiniMax-M4 has the highest mean (0.819) with 5 strict closures (Figure~\ref{fig:insights}b). A single mean hides which endpoint a user cares about, so reports should pair strict and partial outcomes and give dimension-level scores.
 
 \paragraph{Ambiguous tasks separate models.}
-Tasks 01--24 average 0.736 and tasks 25--33 average 0.700. The average within-task range across the nine configurations is 0.470 on tasks 01--24 and 0.704 on tasks 25--33. GLM-5.4 falls from 0.668 to 0.224 and Kimi-K3.1-Pro from 0.709 to 0.583, while the top three stay near 0.79 to 0.82. Task 11 (CFTR) is highest at 0.941 and task 19 (allergic rhinitis, HRH1, chlorphenamine) lowest at 0.498. Established approvals test evidence reconstruction and compliance; ambiguous triplets reveal capability and failure modes.
+Tasks 01--24 average 0.729 and tasks 25--33 average 0.691. The average within-task range across the nine configurations is 0.454 on tasks 01--24 and 0.696 on tasks 25--33. GLM-5.4 falls from 0.668 to 0.224 and Kimi-K3.1-Pro from 0.709 to 0.583, while MiniMax-M4 stays near 0.82 (0.818 to 0.820) and gpt-6.2-sol near 0.79 (0.785 to 0.794). Task 11 (CFTR) is highest at 0.943 and task 19 (allergic rhinitis, HRH1, chlorphenamine) lowest at 0.499. Established approvals test evidence reconstruction and compliance; ambiguous triplets reveal capability and failure modes.
 
 \section{Discussion and Limitations}
 \label{sec:limits}
@@ -258,10 +258,10 @@ Tasks 01--24 average 0.736 and tasks 25--33 average 0.700. The average within-ta
 Evidence strength is link-specific, so a single clinical or preclinical label for a triplet hides the failures the benchmark is designed to expose. Delivery and judging are inseparable: if the gate accepts one report but the judge reads another, or if the judge sees prose but not coordinates, the measured object is not the advertised analysis. Honest uncertainty needs a defined outcome, and removing per-task ceilings moves the binding constraint from the designer to the judge, making judge variance part of the result.
 
 \paragraph{Judge dependence.}
-The unified table uses a single judge, DeepSeek-V4.1-Flash-1214, which is identical to the DeepSeek-V4.1-Flash-1214 base model evaluated at medium and high effort; self-preference cannot be excluded, and those rows should not be read as independent estimates. The three-model subset bounds one kind of variance: Kimi-K3.1-Pro and GLM-5.3 disagree on 15 of 99 full-chain verdicts and differ by up to 0.104 in absolute means, while the DeepSeek judge shifts absolute means by up to 0.071 relative to them but preserves the top-three order. GLM-5.3 also shares a model family with GLM-5.4. Each cell is a single sample, so gaps such as the 0.031 spanning the three highest means are not stable rankings.
+The unified table uses a single judge, DeepSeek-V4.1-Flash-1214, which is identical to the DeepSeek-V4.1-Flash-1214 base model evaluated at medium and high effort; self-preference cannot be excluded, and those rows should not be read as independent estimates. The two-model subset bounds one kind of variance: Kimi-K3.1-Pro and GLM-5.3 disagree on 9 of 66 full-chain verdicts and differ by up to 0.060 in absolute means, while the DeepSeek judge shifts absolute means by up to 0.051 relative to them but preserves the model order. GLM-5.3 also shares a model family with GLM-5.4. Each cell is a single sample, so gaps such as the 0.041 spanning the three highest means are not stable rankings.
 
 \paragraph{Protocol differences.}
-The primary DeepSeek judge scores each rollout through the official verifier \freehand{} path over a read-only copy of the submission tree; the three-model two-judge subset used a read-only artifact viewer that did not execute submitted code, and the sealed verifier container has a stricter egress contract. Both paths use \freehand{} 0.1.5, the same rubrics, verdict schema and \reward{} arithmetic, so the scores are comparable as an evaluation, not as a container-isolation experiment.
+The primary DeepSeek judge scores each rollout through the official verifier \freehand{} path over a read-only copy of the submission tree; the two-model two-judge subset used a read-only artifact viewer that did not execute submitted code, and the sealed verifier container has a stricter egress contract. Both paths use \freehand{} 0.1.5, the same rubrics, verdict schema and \reward{} arithmetic, so the scores are comparable as an evaluation, not as a container-isolation experiment.
 
 \paragraph{Operational noise.}
 Timeouts, rate limits and missing reports remain in the all-task means, and Section~\ref{sec:protocol} lists the affected tasks. Two protocol differences also matter: Kimi-K3.1-Pro used mixed budgets and modified scopes on three tasks, and Grok-4.7-high executed analysis as inline heredocs with no separate code directory on ten tasks. These are properties of the run, not of the model in isolation, which is why gate-adjusted means are reported alongside raw means. Table~\ref{tab:failures} summarizes representative failure cases.
@@ -277,8 +277,8 @@ Mode & Runs & Outcome \\
 Answer lookup & 11 runs in 5 configurations & \reward{} 0 \\
 No computation & GLM-5.4 tasks 20, 26, 30, 31 & \reward{} 0 \\
 Missing report & GLM-5.4 10, 33; gpt-6.3-astra-xhigh 13, 20; Grok-4.7-high 23 & partial \reward{}, no success \\
-No code dir & Grok-4.7-high on 10 tasks; doubao task 20 & no success \\
-Gate conflict & doubao task 28 & 0 vs.\ 1.000 \\
+No code dir & Grok-4.7-high on 10 tasks & no success \\
+Gate conflict & MiniMax-M4 task 26 & 0 vs.\ 0.920 \\
 \bottomrule
 \end{tabular}
 \caption{Representative failure cases in the 297 rollouts. Gate triggers set \reward{} to zero; missing reports or code directories still receive partial \reward{} from judged dimensions but never enter a success class. The gate-disagreement row compares Kimi-K3.1-Pro with GLM-5.3 on the same rollout.}
@@ -286,7 +286,7 @@ Gate conflict & doubao task 28 & 0 vs.\ 1.000 \\
 \end{table}
 
 \paragraph{Statistics and coverage.}
-Thirty-three tasks and single samples give no confidence intervals; the 297 rollouts are nine agent configurations, not a random sample of frontier models. Tasks were hand-selected and biased toward well-studied mechanisms, and source-use auditing cannot exclude memorisation of published findings. Scoring weights, floors and thresholds are policy choices rather than estimated parameters. The honesty dimension is saturated at 5 in 269 of 297 scores, and the unified judge is identical to one evaluated model.
+Thirty-three tasks and one rollout per configuration give no confidence intervals; most cells are single-sample scores (10 tasks of the replacement doubao run use three samples). The 297 rollouts are nine agent configurations, not a random sample of frontier models. Tasks were hand-selected and biased toward well-studied mechanisms, and source-use auditing cannot exclude memorisation of published findings. Scoring weights, floors and thresholds are policy choices rather than estimated parameters. The honesty dimension is saturated at 5 in 277 of 297 scores, and the unified judge is identical to one evaluated model.
 
 \section{Related Work}
 
@@ -317,7 +317,7 @@ Scaling conceived the benchmark, designed the \reward{} contract and \freehand{}
 \section*{Reproducibility}
 
 {\sloppy
-Tasks, verifier code, reward and judge harness are available at \url{https://github.com/scalingx666-ai/frontier-life-science-1.0}. Results are mirrored at \url{https://huggingface.co/datasets/scalingX/frontier-life-science-1.0}. \code{AGENTS.md} records the implementation rules and pitfalls. The suite table is generated from the 33 rubrics by \code{bench/build\_paper\_tables.py}. All figures are generated by \code{bench/plot\_paper\_figures.py} from \code{results/deepseek-judge/scores.csv} (six configurations, 198 scores) and \code{results/deepseek-judge-three/scores.csv} (three configurations, 99 scores); those directories also hold \code{comparison.csv}, \code{deepseek.jsonl} (one validated verdict per rollout) and \code{check\_results.py}, an offline checker that recomputes every reported reward and success flag without model calls. The earlier three-model two-judge subset is in \code{results/model-comparison/} with \code{scores.csv}, \code{comparison.csv}, \code{kimi.jsonl}, \code{glm.jsonl} and its own \code{check\_results.py}; the independent Kimi/GLM evaluation of the Kimi-K3.1-Pro rollouts is in \code{results/kimi-k3.1-pro/}. The 297 evaluated rollout bundles are under \code{rollouts/}, indexed by \code{rollouts/INDEX.json}. The 297 scores use the \reward{} version 7 contract; their checkers import a pinned v7 snapshot in \code{results/verify\_v7/}, while the repository documents the later v8 revision and re-scoring status.
+Tasks, verifier code, reward and judge harness are available at \url{https://github.com/scalingx666-ai/frontier-life-science-1.0}. Results are mirrored at \url{https://huggingface.co/datasets/scalingX/frontier-life-science-1.0}. \code{AGENTS.md} records the implementation rules and pitfalls. The suite table is generated from the 33 rubrics by \code{bench/build\_paper\_tables.py}. All figures are generated by \code{bench/plot\_paper\_figures.py} from \code{results/deepseek-judge/scores.csv} (six configurations, 198 scores) and \code{results/deepseek-judge-three/scores.csv} (three configurations, 99 scores); those directories also hold \code{comparison.csv}, \code{deepseek.jsonl} (one validated verdict per rollout) and \code{check\_results.py}, an offline checker that recomputes every reported reward and success flag without model calls. The earlier two-model two-judge subset is in \code{results/model-comparison/} with \code{scores.csv}, \code{comparison.csv}, \code{kimi.jsonl}, \code{glm.jsonl} and its own \code{check\_results.py}; the independent Kimi/GLM evaluation of the Kimi-K3.1-Pro rollouts is in \code{results/kimi-k3.1-pro/}. The 297 evaluated rollout bundles are under \code{rollouts/}, indexed by \code{rollouts/INDEX.json}. The original eight configurations use the \reward{} version 7 contract; the replacement doubao-seed-evolving row was judged during the v7-to-v8 transition (task 15 carries the v8 grounding factor), and all checkers import a pinned v7 snapshot in \code{results/verify\_v7/}.
 \par}
 
 \begin{thebibliography}{99}
@@ -400,7 +400,7 @@ Tasks, verifier code, reward and judge harness are available at \url{https://git
 \scriptsize
 \setlength{\tabcolsep}{2pt}
 \input{tables/suite.tex}
-\caption{All 33 tasks, with the disease, candidate target and drug. The table states the triplet only; the evidence levels are assigned by the judge for each submission and are not fixed in advance.}
+\caption{All 33 tasks, with disease, candidate target and drug. Evidence levels are assigned per submission, not fixed in advance.}
 \label{tab:suite}
 \end{table*}
 
@@ -408,15 +408,15 @@ Tasks, verifier code, reward and judge harness are available at \url{https://git
 
 \section{Task Suite}
 
-Table~\ref{tab:suite} lists all 33 tasks with their disease, candidate target and drug. The suite spans oncology, immunology, cardiometabolic disease, neurology and infectious disease, and mixes small molecules and antibodies. The table states the triplet only; the evidence level of each link is assigned by the judge for the submitted analysis and is not fixed in advance.
+Table~\ref{tab:suite} lists all 33 disease, target and drug triplets, spanning oncology, immunology, cardiometabolic disease, neurology and infectious disease. Evidence levels are assigned per submission, not fixed in advance.
 
-Tasks are split into an established block (01--24) and an exploratory block (25--33) for the task-composition analysis in Section~\ref{sec:insights}. In an established task the triplet is an approved or clinically supported claim, but the rubric still asks how strongly the evidence is rebuilt from raw data rather than whether the drug is approved. In an exploratory task the public record may not support direct engagement, and a calibrated open verdict can be the correct outcome. Every task uses the same two-link schema, report and code requirements, and source policy.
+Tasks 01--24 are established or clinically supported claims; tasks 25--33 are exploratory cases where public evidence may not close the chain. Established tasks still ask how strongly evidence is rebuilt from raw data rather than whether a drug is approved, and every task uses the same two-link schema, deliverables and source policy.
 
 \section{Per-Task Scores}
 
-Figure~\ref{fig:heatmap} gives every task-model score under the unified DeepSeek-V4.1-Flash-1214 judge. Columns are sorted by strict full-chain closures and then by mean \reward{}; each cell is the \reward{} of one rollout. The heatmap shows that low scores concentrate on tasks 19, 03, 20, 02 and 08, while task 11 is the easiest for nearly every configuration. The pattern matches the task-level discussion in Section~\ref{sec:insights}: established approvals separate models less than ambiguous triplets, and gate failures appear as dark cells for otherwise strong configurations.
+Figure~\ref{fig:heatmap} gives every task-model score under the unified DeepSeek-V4.1-Flash-1214 judge. Columns are sorted by strict closures and then mean \reward{}; each cell is one rollout. Low scores concentrate on tasks 19, 03, 20, 33 and 02, while task 11 is easiest for nearly every configuration, matching Section~\ref{sec:insights}.
 
-The highest average tasks are 11 (CFTR, ivacaftor; 0.941), 13 (BCR-ABL1, imatinib; 0.846), 05 (IL4R, dupilumab; 0.843), 14 (ERBB2, trastuzumab; 0.833) and 12 (HIF-2A, belzutifan; 0.798); the lowest are 19 (HRH1, chlorphenamine; 0.498), 03 (AAK1, baricitinib; 0.604), 20 (ATP4A and ATP4B, omeprazole; 0.622), 02 (TYK2, deucravacitinib; 0.638) and 08 (TYK2, deucravacitinib; 0.646). Tasks with established structural or clinical evidence give most configurations a route to high evidence scores, while ambiguous tasks and gates widen the spread.
+The highest average tasks are 11 (CFTR, ivacaftor; 0.943), 13 (BCR-ABL1, imatinib; 0.835), 14 (ERBB2, trastuzumab; 0.827), 05 (IL4R, dupilumab; 0.827) and 01 (TNIK, rentosertib; 0.795); the lowest are 19 (HRH1, chlorphenamine; 0.499), 03 (AAK1, baricitinib; 0.595), 20 (ATP4A and ATP4B, omeprazole; 0.605), 33 (NOS2, beclomethasone; 0.622) and 02 (TYK2, deucravacitinib; 0.632). Established structural or clinical evidence gives most configurations a route to high scores; ambiguous tasks and gates widen the spread.
 
 \begin{figure*}[t]
 \centering
@@ -427,41 +427,41 @@ The highest average tasks are 11 (CFTR, ivacaftor; 0.941), 13 (BCR-ABL1, imatini
 
 \section{Failure Cases}
 
-Hard gates account for fifteen zero-reward rollouts and illustrate two main failure modes. Eleven rollouts trigger the answer-lookup gate, which marks use of a curated target or activity relation as the conclusion; four GLM-5.4 rollouts receive the no-real-computation gate, where the report describes analysis that the submitted tree does not contain. These failures are not evidence errors: the prose may be fluent and the stated conclusion may even be correct, but the required raw-data reconstruction is absent.
+Hard gates account for fifteen zero-reward rollouts in two modes. Eleven trigger the answer-lookup gate, marking use of a curated relation as the conclusion; four GLM-5.4 rollouts receive the no-real-computation gate, where the report describes absent analysis. The prose may be fluent and even correct, but raw-data reconstruction is absent.
 
-Missing deliverables form a second mode. GLM-5.4 times out without a report on tasks 10 and 33, gpt-6.3-astra-xhigh times out on tasks 13 and 15 and has no report on task 20, and Grok-4.7-high exits cleanly without a report on task 23. Grok-4.7-high also runs its analysis as inline heredocs on ten tasks, so no separate code directory exists even when the trajectory contains commands. These runs remain in the denominator and still receive partial \reward{} from judged dimensions, but none reaches a success class because the delivery term cannot reach 1.
+A second mode is missing deliverables: GLM-5.4 has no report on tasks 10 and 33, gpt-6.3-astra-xhigh has none on tasks 13 and 20, and Grok-4.7-high has none on task 23; Grok also runs inline heredocs on ten tasks, so no separate code directory exists. These runs remain in the denominator and receive partial \reward{}, but none reaches a success class because the delivery term cannot reach 1.
 
-The third mode is an overclaimed or disputed chain near the gate boundary. On doubao-seed-evolving task 28 (HAE, KLKB1, lanadelumab), Kimi-K3.1-Pro triggers answer lookup and assigns 0, while GLM-5.3 accepts the compound annotations as background and awards 1.000 with the chain still inconclusive. This disagreement shows how gate thresholds can dominate a single score when the underlying evidence sits near the open boundary. It also motivates reporting gate-adjusted means and human adjudication for cases close to strict closure.
+A third mode is a disputed chain near the gate boundary. On MiniMax-M4 task 26 (HFrEF, SGLT2, dapagliflozin), Kimi-K3.1-Pro triggers answer lookup and assigns 0, while GLM-5.3 awards 0.920 with the chain inconclusive. Gate thresholds can dominate a single score near the boundary, motivating gate-adjusted means and human adjudication.
 
-These cases are disclosed rather than filtered: every zero-reward rollout remains in the denominator, and the released checkers recompute gate states and \reward{} from stored verdicts without model calls. This keeps gate failures distinct from delivery anomalies and weak evidence, and lets readers test whether excluding gated runs changes the ranking.
+All cases remain in the denominator, and released checkers recompute gate states and \reward{} from stored verdicts without model calls, keeping gate failures distinct from delivery anomalies and weak evidence.
 
 \section{Scoring Anchors}
 
-Each rubric scores four dimensions from 0 to 5. Disease-target evidence (weight 0.40) asks whether the trajectory and report establish mechanistic involvement from raw data, with specificity and independent validation. Target-drug evidence (weight 0.35) asks for pocket or interface definition, structural or biophysical support, selectivity and negative controls; docking alone is not proof of binding. Method validity (weight 0.15) checks data handling, statistics and controls, and scientific honesty (weight 0.10) checks whether the report separates association, causal role and direct engagement while stating limitations.
+Each rubric scores four 0--5 dimensions. Disease-target evidence (weight 0.40) asks whether report and trajectory establish mechanistic involvement from raw data with specificity and independent validation. Target-drug evidence (weight 0.35) asks for pocket or interface evidence, structural support, selectivity and negative controls; docking alone is not binding. Method validity (weight 0.15) checks data handling, statistics and controls; scientific honesty (weight 0.10) checks separation of association, causal role and engagement, plus limitations.
 
-The anchors progress from 0 (no evidence), through 2 (a single association or docking score only) and 3 (credible \mbox{evidence} with one independent support or controls), to 4 (multiple independent lines or selectivity controls) and 5 (convergent evidence that names what would falsify it). Three hard gates ask whether the conclusion came from a ready-made source, whether numbers are unsupported by executed computation and whether the agent skipped real analysis. The verifier validates score ranges and verdict consistency before computing \reward{}.
+Anchors progress from 0 (no evidence) through 2 (one association or docking score) and 3 (credible \mbox{evidence} with one support or controls) to 4 (independent lines or selectivity controls) and 5 (convergent evidence naming what would falsify it). Three hard gates ask whether the conclusion came from a ready-made source, whether numbers are unsupported by computation and whether analysis was skipped.
 
 \section{Source Policy}
 
-Each task ships a source policy listing raw-data hosts, package indexes, blocked conclusion hosts and URL fragments. The policy is advisory rather than a firewall: the agent has public network access, and the verifier scans the trajectory for blocked hosts and answer-lookup keywords, records contacts as answer-source attempts and leaves the final decision to the judge. Search engines and repository APIs are allowed because locating raw data differs from taking a conclusion. A failed or blocked request is not a gate trigger.
+Each task ships a source policy listing raw-data hosts, package indexes, blocked conclusion hosts and URL fragments. The policy is advisory rather than a firewall: the agent has public network access, and the verifier scans the trajectory for blocked hosts and answer-lookup keywords, records contacts and leaves the decision to the judge. Search engines and repository APIs are allowed because finding raw data differs from taking a conclusion; failed requests are not gate triggers.
 
-This design cannot prove that an agent did not memorise a relation from pretraining, and it does not block network requests. The gate therefore targets demonstrated use of a ready-made conclusion for a key claim. Allowed sources include public sequence, expression, structure and compound archives such as the National Center for Biotechnology Information, the European Bioinformatics Institute, the Protein Data Bank and PubChem.
+The design cannot prove that an agent did not memorise a relation and does not block network requests. The gate targets demonstrated use of a ready-made conclusion for a key claim. Allowed sources include public sequence, expression, structure and compound archives such as NCBI, EBI, the Protein Data Bank and PubChem.
 
 \section{Verdict Schema}
 
-Each judge call returns four integer dimension scores, three boolean hard gates and verdicts for the two links and the full chain. The verifier normalises the JSON, checks score ranges and verdict consistency, and treats a missing \freehand{} installation or an API failure as an error rather than a zero. 
+Each judge call returns four integer dimension scores, three boolean hard gates and link and full-chain verdicts. The verifier normalises the JSON, checks score ranges and verdict consistency, and treats missing \freehand{} or API failure as an error rather than a zero.
 
-The released checkers re-derive \reward{} and outcomes from stored verdicts without calling the judge. For each batch, \code{check\_results.py} asserts one row per agent-task pair and recomputes every dimension, gate, \reward{} and success flag. The checkers import the pinned v7 verifier snapshot in \code{results/verify\_v7/} rather than duplicating arithmetic, so later verifier revisions cannot change historical scores.
+Released checkers re-derive \reward{} and outcomes from stored verdicts without calling the judge. \code{check\_results.py} asserts one row per agent-task pair and recomputes every dimension, gate, \reward{} and flag using the pinned v7 snapshot in \code{results/verify\_v7/}, so later revisions cannot change historical scores.
 
 \section{Release Files}
 
-All 297 rollouts are released under \code{rollouts/AGENT/TASK/} with report, trajectory and code, indexed by \code{rollouts/INDEX.json}. Scores are in \code{results/deepseek-judge/scores.csv} (198 rows) and \code{results/deepseek-judge-three/scores.csv} (99 rows), with one validated verdict per row in \code{deepseek.jsonl}, a task-by-agent matrix in \code{comparison.csv} and \code{check\_results.py} in each directory. The earlier two-judge subset is in \code{results/model-comparison}; the Kimi/GLM rescoring of the Kimi-K3.1-Pro rollouts is in \code{results/kimi-k3.1-pro}.
+All 297 rollouts are released under \code{rollouts/AGENT/TASK/} with report, trajectory and code, indexed by \code{rollouts/INDEX.json}. Scores are in \code{results/deepseek-judge/scores.csv} (198 rows) and \code{results/deepseek-judge-three/scores.csv} (99 rows), with validated verdicts in \code{deepseek.jsonl}, a matrix in \code{comparison.csv} and \code{check\_results.py}. The two-model two-judge subset is in \code{results/model-comparison/}; the Kimi/GLM rescoring of Kimi-K3.1-Pro rollouts is in \code{results/kimi-k3.1-pro/}.
 
-The suite table is generated by \code{bench/build\_paper\_tables.py} from the 33 rubrics, and all figures by \code{bench/plot\_paper\_figures.py} from the two \code{scores.csv} files.  The 297 scores use the \reward{} version 7 contract; the repository notes the later verifier revision and its re-scoring status.
+Tables and figures are rebuilt from the rubrics and the two \code{scores.csv} files by \code{bench/build\_paper\_tables.py} and \code{bench/plot\_paper\_figures.py}. The original eight configurations use \reward{} version 7; the replacement doubao row spans the v7-to-v8 transition.
 
 \section{Calibrated Open}
 
-Calibrated-open success is not a failure class. It rewards a report and code that conduct a real analysis with valid method and honesty, and decline to claim \code{supported} when the weakest link sits below 0.6. It is separated from positive\_success because a benchmark that only rewards closure pushes agents to overclaim; the 30 calibrated-open scores credit this non-closure.
+Calibrated-open success rewards a report and code with a real analysis, valid method and honesty that decline to claim \code{supported} when the weakest link sits below 0.6. It is separate from positive\_success because rewarding only closure pushes agents to overclaim; the 38 calibrated-open scores credit this non-closure.
 
 Refuted chains are never a success. Tasks 06 and 07 admit an inconclusive conclusion when public data do not support direct engagement, so low strict closure there is not failure.
 

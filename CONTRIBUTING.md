@@ -63,7 +63,7 @@ Do not change the reward while comparing judges. A judge ablation changes only t
 
 ## Judging runs
 
-The verifier runs FreeHand 0.1.5 inside the per-task verifier container with `JUDGE_API_KEY` from the environment. The unified six-model comparison is checked offline by `python3 results/deepseek-judge/check_results.py` (and the three-model two-judge subset by `python3 results/model-comparison/check_results.py`); both recompute every reported reward without model calls. For any new judging run, retain the raw verdicts, submission/rubric/prompt hashes and model metadata. A copied directory alone is not a security boundary.
+The verifier runs FreeHand 0.1.5 inside the per-task verifier container with `JUDGE_API_KEY` from the environment. The unified nine-configuration comparison is checked offline by `python3 results/deepseek-judge/check_results.py` and `python3 results/deepseek-judge-three/check_results.py` (and the two-model two-judge subset by `python3 results/model-comparison/check_results.py`); all three recompute every reported reward without model calls. For any new judging run, retain the raw verdicts, submission/rubric/prompt hashes and model metadata. A copied directory alone is not a security boundary.
 
 ## Validation before a pull request
 

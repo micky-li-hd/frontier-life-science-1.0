@@ -1,7 +1,6 @@
-"""Check the released verdicts and paired results offline with Python 3.11+."""
+"""Check the released two-model two-judge verdicts offline with Python 3.11+."""
 import argparse
 import csv
-import hashlib
 import json
 import statistics
 import sys
@@ -13,31 +12,13 @@ sys.path.insert(0, str(ROOT / "results"))
 from verify_v7 import freehand_judge, gates, reward  # noqa: E402
 
 
-def verify_extension(trial, record):
-    """Compare recovered or newly released inputs with the pinned rollout bundle."""
-    files = {}
-    for path in trial.rglob("*"):
-        if not path.is_file():
-            continue
-        relative = path.relative_to(trial).as_posix()
-        name = ("analysis/" + relative[5:] if relative.startswith("code/")
-                else "proof/" + relative)
-        data = path.read_bytes().replace(b"\r\n", b"\n")
-        files[name] = hashlib.sha256(data).hexdigest()
-    assert files["proof/trajectory.json"] == record["trajectory_sha256"]
-    assert files["proof/report.md"] == record["report_sha256"]
-    digest = hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
-    assert digest == record["submission"], trial
-
-
-def verify_row(row, record, bundle):
+def verify_row(row, record):
     task = row["task"]
     agent = row["agent"]
+    assert agent in {"glm-5.4", "minimax-m4"}
+    assert record["agent"] == agent
     assert task.startswith(record["trial"].split("__")[0])
-    extension = agent == "doubao" and int(task[:2]) >= 25
-    trial = (bundle if extension else ROOT / "rollouts") / agent / record["trial"]
-    if extension:
-        verify_extension(trial, record)
+    trial = ROOT / "rollouts" / agent / record["trial"]
     assert (trial / "trajectory.json").stat().st_size > 0
     report = trial / "report.md"
     missing = agent == "glm-5.4" and task[:2] in {"10", "33"}
@@ -66,33 +47,30 @@ def verify_row(row, record, bundle):
     full = verdict["verdicts"]["full_chain"]
     assert full == row["full_chain_verdict"]
     assert int(row["strict"]) == int(result["positive_success"] and full == "supported")
-    eligible = (agent in {"step5", "doubao"} and int(task[:2]) <= 24
-                and task[:2] not in {"07", "20"})
-    assert row["comparison_eligible"] == str(eligible)
+    assert row["comparison_eligible"] == "False"
 
 
 def main():
     if not __debug__:
         raise SystemExit("Run without -O so all checks are active")
     parser = argparse.ArgumentParser()
-    parser.add_argument("--rollouts", type=Path, help="Pinned dev0.1 rollouts directory")
+    parser.add_argument("--rollouts", type=Path, help="Pinned rollouts directory")
     bundle = parser.parse_args().rollouts or ROOT / "rollouts"
-    agents = ("step5", "doubao", "glm-5.4", "minimax-m4")
+    agents = ("glm-5.4", "minimax-m4")
     matrix = {}
     with (HERE / "scores.csv").open(encoding="utf-8", newline="") as fp:
         rows = list(csv.DictReader(fp))
-    assert len(rows) == 244
+    assert len(rows) == 132
     inputs = {}
     for judge, model in (("kimi", "Kimi-K3.1-Pro"), ("glm", "GLM-5.3")):
         data = (HERE / (judge + ".jsonl")).read_bytes().splitlines()
         selected = [r for r in rows if r["judge"] == judge]
-        assert len(selected) == len(data) == 122
+        assert len(selected) == len(data) == 66
         seen = set()
-        scores = {"step5": {}, "doubao": {}}
         for row, line in zip(selected, data):
             record = json.loads(line)
             assert record["model"] == model
-            verify_row(row, record, bundle)
+            verify_row(row, record)
             key = row["agent"], row["task"]
             assert key not in seen
             seen.add(key)
@@ -100,33 +78,19 @@ def main():
             fingerprint = tuple(record[k] for k in
                                 ("trial", "submission", "rubric", "prompt", "viewer"))
             assert inputs.setdefault(key, fingerprint) == fingerprint
-            if row["comparison_eligible"] == "True":
-                scores[key[0]][key[1]] = float(row["reward"])
         for agent in agents:
-            expected = set(range(1, 25)) - {7} if agent == "step5" else set(range(1, 34))
-            assert {int(t[:2]) for a, t in seen if a == agent} == expected
+            assert {int(t[:2]) for a, t in seen if a == agent} == set(range(1, 34))
             values = [float(r["reward"]) for r in selected if r["agent"] == agent]
             print(model, agent, "all available", len(values), round(statistics.mean(values), 5))
-        step, doubao = scores["step5"], scores["doubao"]
-        assert len(inputs) == 122 and len(step) == 22 and step.keys() == doubao.keys()
-        wins = sum(doubao[k] > step[k] for k in step)
-        ties = sum(doubao[k] == step[k] for k in step)
-        print(model, "Step-5", round(statistics.mean(step.values()), 5),
-              "Doubao", round(statistics.mean(doubao.values()), 5),
-              "Doubao W/T/L", wins, ties, len(step) - wins - ties)
-
     with (HERE / "comparison.csv").open(encoding="utf-8", newline="") as fp:
         table = list(csv.DictReader(fp))
     assert len(table) == len(matrix) == 33
     columns = [a + "_" + j for j in ("kimi", "glm") for a in agents]
     for row, task in zip(table, sorted(matrix)):
-        shared = len(matrix[task]) == len(columns)
         expected = {col: matrix[task].get(col, "") for col in columns}
-        assert row == dict(task=task, shared="Yes" if shared else "No", **expected), task
-    common = [row for row in table if row["shared"] == "Yes"]
-    assert len(common) == 23
+        assert row == dict(task=task, shared="Yes", **expected), task
     for col in columns:
-        print(col, "shared mean", round(statistics.mean(float(r[col]) for r in common), 5))
+        print(col, "shared mean", round(statistics.mean(float(r[col]) for r in table), 5))
 
 
 if __name__ == "__main__":

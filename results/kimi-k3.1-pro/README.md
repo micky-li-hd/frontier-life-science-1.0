@@ -1,6 +1,6 @@
 # Kimi-K3.1-Pro on 33 Harbor tasks
 
-These are the latest completed Docker runs for all 33 tasks, with two separate evaluations per run. They supersede the QuickJS pilot in this contribution. They are outside the six-configuration DeepSeek leaderboard.
+These are the latest completed Docker runs for all 33 tasks, with two separate evaluations per run. They supersede the QuickJS pilot in this contribution. They are outside the unified nine-configuration DeepSeek leaderboard.
 
 | Judge | Mean Reward v7 | Strict | Positive | Calibrated open |
 |---|---:|---:|---:|---:|

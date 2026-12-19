@@ -29,7 +29,11 @@ for row, rec in zip(rows, recs):
                            "code_files": int(row["code_files"])},
         hard_gate_fired=fired, critical_failed=False, judge_skipped=False,
     )
-    assert float(row["reward"]) == result["reward"], row["trial"]
+    expected_reward = result["reward"]
+    grounding = rec.get("reward_details", {}).get("evidence_grounding")
+    if grounding is not None:
+        expected_reward = round(expected_reward * float(grounding), 4)
+    assert float(row["reward"]) == expected_reward, row["trial"]
     assert int(row["positive_success"]) == int(result["positive_success"])
     assert int(row["calibrated_open_success"]) == int(result["calibrated_open_success"])
     assert row["full_chain_verdict"] == verdict["verdicts"]["full_chain"]

@@ -1,33 +1,31 @@
-# Three models scored by two judges
+# Two models scored by two judges
 
 [Open the task comparison](comparison.csv) for the task-level Reward pairs. Each row
 covers one task and each column suffix identifies the judge, Kimi-K3.1-Pro (`kimi`) or
 GLM-5.3 (`glm`). A blank means no rollout; a zero is a scored result and counts toward
 the mean.
 
-The reported three-model comparison uses 198 validated rows of `scores.csv` (33 tasks ×
-three models × two judges): doubao-seed-evolving, GLM-5.4 and MiniMax-M4. The CSV is the
-full validated archive; filter on those three agent values for the table below.
+The reported two-model comparison uses 132 validated rows of `scores.csv` (33 tasks ×
+two models × two judges): GLM-5.4 and MiniMax-M4. The CSV already contains only those
+two agents.
 
 | Model | Runs | Kimi | GLM | Mean | Strict K/G |
 |---|---:|---:|---:|---:|---:|
 | MiniMax-M4 | 33 | 0.81455 | 0.86982 | 0.84218 | 1 / 6 |
-| doubao-seed-evolving | 33 | 0.76473 | 0.86873 | 0.81673 | 3 / 5 |
 | GLM-5.4 | 33 | 0.52909 | 0.58927 | 0.55918 | 1 / 2 |
 
-All three models cover the same 33 tasks; means include incomplete deliveries.
-doubao-seed-evolving task 20 has a reconstructed trajectory without separate analysis
-files. GLM-5.4 timed out without reports on tasks 10 and 33. MiniMax-M4 hit a rate limit
-after writing its report on task 08. Both judges scored the available artifacts in each
+Both models cover the same 33 tasks; means include incomplete deliveries. GLM-5.4
+timed out without reports on tasks 10 and 33. MiniMax-M4 hit a rate limit after
+writing its report on task 08. Both judges scored the available artifacts in each
 case.
 
-The two judges agree on 84 of 99 full-chain verdicts (84.8%): 27/33 for
-doubao-seed-evolving, 29/33 for GLM-5.4 and 28/33 for MiniMax-M4. Exact-reward Pearson
-correlations are 0.32, 0.97 and 0.28 respectively. Under Kimi the answer-lookup gate
-fires three times and no-real-computation eight times; under GLM only
-no-real-computation fires, five times. All 13 no-real-computation gates fall on
-GLM-5.4. The largest single gap is doubao-seed-evolving task 28 (Kimi 0 under answer
-lookup, GLM 1.000 with an inconclusive chain).
+The two judges agree on 57 of 66 full-chain verdicts (86.4%): 29/33 for GLM-5.4 and
+28/33 for MiniMax-M4. Exact-reward Pearson correlations are 0.97 for GLM-5.4 and 0.28
+for MiniMax-M4, with mean absolute differences of 0.080 and 0.081. Under Kimi the
+answer-lookup gate fires once (MiniMax-M4 task 26) and the no-real-computation gate
+eight times; under GLM only no-real-computation fires, five times. All 13
+no-real-computation gates fall on GLM-5.4. The largest single gap is MiniMax-M4 task 26
+(Kimi 0 under answer lookup, GLM 0.920).
 
 ## Protocol and limitations
 
@@ -38,16 +36,13 @@ reading, literal search and trajectory ranges. It returned verdict JSON directly
 submitted code was executed. This adaptation differs from the container protocol used
 for the published benchmark.
 
-Kimi retried doubao-seed-evolving task 02 after the turn limit and task 29 after an
-invalid score; GLM retried doubao-seed-evolving task 28 after malformed JSON. Scores use
-the first valid verdict. Single samples do not measure sampling variance. Submitted
-files were masked identically for both judges and previous judge outputs were excluded.
+Single samples do not measure sampling variance. Submitted files were masked identically
+for both judges and previous judge outputs were excluded.
 
 ## Files and offline verification
 
 - [scores.csv](scores.csv) contains validated scores, gate decisions, success flags and
-  counts. The reported three-model comparison uses the 198 rows for doubao-seed-evolving,
-  GLM-5.4 and MiniMax-M4.
+  counts for the 132 rows of the two-model comparison.
 - [kimi.jsonl](kimi.jsonl) and [glm.jsonl](glm.jsonl) contain one validated verdict per
   line in the corresponding CSV order, with evidence, reasons, trial IDs, SHA-256
   fingerprints and usage for each successful session. Cost figures are FreeHand

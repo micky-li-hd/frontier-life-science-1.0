@@ -3,7 +3,7 @@
 Raw rollout bundles, one directory per run.
 
 ```
-rollouts/doubao/<trial>/                    # doubao-seed-evolving, 33 runs
+rollouts/doubao/<trial>/                    # doubao-seed-evolving replacement rerun, 33 runs
 rollouts/glm-5.4/<trial>/                   # GLM-5.4, 33 runs
 rollouts/minimax-m4/<trial>/                # MiniMax-M4, 33 runs
 rollouts/deepseek-v4.1-flash-1214/<trial>/         # DeepSeek-V4.1-Flash-1214, 33 runs
@@ -39,9 +39,17 @@ reproducible but are not shipped.
 
 ## Known gaps and edits
 
-- **20-gerd-atp4a-omeprazole (doubao)**: the run's own `trajectory.json` was never
-  collected (only `codex.txt` and `report.md` survived). The trajectory here was
-  rebuilt from the codex log; `code_files` is 0 because the analysis tree is missing.
+- **doubao-seed-evolving replacement rerun**: all 33 runs come from the 21,600 s
+  rerun (`jobs/frontier-codex-doubao-seed-evolving-c1-6h` plus
+  `jobs/frontier-codex-doubao-seed-evolving-c1-6h-task15-retry` for task 15). Every run
+  has `report.md` and `trajectory.json`; task 15's trial is
+  `15-nsclc-egfr-osimertinib__PSdXK3s` (successful retry, reward 0.8131, grounding
+  0.9773). Trial directory names come from the Harbor run, and `code/` keeps only the
+  agent's own script files (extensions `.py`, `.sh`, `.cpp`, `.c`, `.h`, `.r`,
+  `.ipynb`, `.awk`), excluding vendored trees (`tools`, `site-packages`,
+  `__pycache__`, `mmenv`, `hmmer-3.4`, `hmmer_arm`, `lightdock_src`, `env`,
+  `.venv`, `venv`, `node_modules`, `.git`, `conda-meta`) and any single file over
+  2 MB.
 - **10-covid-parp1-cvl218 and 33-asthma-nos2-beclomethasone (glm-5.4)**: the runs hit the
   7200s agent timeout without a `report.md`; trajectories and scripts are preserved.
 - **13-cml-bcr-abl1-imatinib and 15-nsclc-egfr-osimertinib (gpt-6.3-astra-xhigh)**: both
@@ -53,14 +61,14 @@ reproducible but are not shipped.
 - **07-osteoarthritis-ctss-riluzole**: one 130 MB `miniforge.sh` installer the agent
   downloaded is excluded by the 2 MB per-file limit.
 - **Vendored dependencies** (`env/`, `site-packages/`, `lightdock_src/`, ...) are
-  excluded; only the agent's own scripts are copied.
+  excluded; only the agent's own scripts are copied. For the extension tasks 25–33 the
+  agents unpacked trees such as an `mmenv` Python environment and HMMER sources under
+  `hmmer-3.4`/`hmmer_arm`; those are excluded on top of the standard VENDOR set, so
+  only the agents' own scripts count against the 3 MB per-trial code cap.
 - **`AKIA…` access-key ids** inside presigned S3 URLs from public data mirrors are
-  replaced with `AKIA_REDACTED` (3 occurrences). They belong to DepMap/CTRP public
-  buckets, not to this project.
-- **Extension tasks 25–33 (doubao)**: vendored trees the agents unpacked (an `mmenv`
-  Python environment, HMMER sources under `hmmer-3.4`/`hmmer_arm`) are excluded on top
-  of the standard VENDOR set, so only the agents' own scripts count against the 3 MB
-  per-trial code cap.
+  replaced with `AKIA_REDACTED` (3 occurrences: tasks 04, 13 and 19). They belong to
+  DepMap/CTRP public buckets, not to this project. Bearer tokens in HTTP headers are
+  replaced with `Bearer REDACTED` (2 occurrences: task 22).
 - **23-hypertension-cacna1c-nifedipine (grok-4.7-high)**: exited cleanly without a
   `report.md`; `report_bytes` is 0 and the trajectory is preserved.
 - **Inline analysis (grok-4.7-high)**: 10 tasks (04, 08, 14, 15, 19, 20, 23, 29, 32,
